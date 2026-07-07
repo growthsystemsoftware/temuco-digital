@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Temuco Digital | Plataforma Regional</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "on-primary": "#ffffff", "on-error": "#ffffff", "inverse-on-surface": "#eff1f3",
+        "secondary-fixed": "#d2e4ff", "secondary": "#0061a5", "on-background": "#191c1e",
+        "on-secondary-fixed": "#001d37", "on-primary-container": "#86a0cd", "inverse-surface": "#2d3133",
+        "surface-tint": "#455f88", "secondary-fixed-dim": "#9fcaff", "on-surface-variant": "#43474e",
+        "background": "#f7f9fb", "on-primary-fixed": "#001b3c", "on-error-container": "#93000a",
+        "tertiary": "#00270c", "surface-container": "#eceef0", "surface-container-high": "#e6e8ea",
+        "surface-variant": "#e0e3e5", "surface-dim": "#d8dadc", "on-tertiary-fixed": "#002109",
+        "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#005322",
+        "secondary-container": "#66affe", "on-secondary": "#ffffff", "surface-bright": "#f7f9fb",
+        "tertiary-container": "#003f18", "on-secondary-container": "#004172", "surface-container-low": "#f2f4f6",
+        "on-tertiary-container": "#00b754", "primary-fixed": "#d6e3ff", "primary": "#002045",
+        "on-surface": "#191c1e", "on-primary-fixed-variant": "#2d476f", "tertiary-fixed": "#66ff8e",
+        "on-tertiary": "#ffffff", "outline": "#74777f", "surface-container-highest": "#e0e3e5",
+        "on-secondary-fixed-variant": "#00497e", "outline-variant": "#c4c6cf", "primary-fixed-dim": "#adc7f7",
+        "inverse-primary": "#adc7f7", "primary-container": "#1a365d", "tertiary-fixed-dim": "#3de273",
+        "surface": "#f7f9fb", "error": "#ba1a1a", "error-container": "#ffdad6", "brand-whatsapp": "#25D366"
+      },
+      "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+      "spacing": { "unit": "8px", "margin-mobile": "16px", "container-max": "1280px", "stack-md": "24px", "stack-sm": "12px", "stack-lg": "48px", "gutter": "24px", "margin-desktop": "40px", "section-padding": "80px" },
+      "fontFamily": { "display": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "button": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-lg": ["Inter"], "body-lg": ["Inter"], "label-md": ["Inter"], "headline-md": ["Inter"] },
+      "fontSize": {
+        "display": ["48px", {"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"900"}],
+        "body-sm": ["14px", {"lineHeight":"1.5","fontWeight":"400"}],
+        "body-md": ["16px", {"lineHeight":"1.6","fontWeight":"400"}],
+        "button": ["16px", {"lineHeight":"1","fontWeight":"600"}],
+        "headline-lg-mobile": ["28px", {"lineHeight":"1.2","fontWeight":"800"}],
+        "headline-lg": ["32px", {"lineHeight":"1.2","letterSpacing":"-0.01em","fontWeight":"800"}],
+        "body-lg": ["18px", {"lineHeight":"1.6","fontWeight":"400"}],
+        "label-md": ["14px", {"lineHeight":"1","letterSpacing":"0.02em","fontWeight":"500"}],
+        "headline-md": ["24px", {"lineHeight":"1.3","fontWeight":"700"}]
+      }
+    }
+  }
+}
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; display:inline-block; line-height:1; }
+  .glass-effect { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .glass-nav { background: rgba(247,249,251,0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .text-balance { text-wrap: balance; }
+  .shadow-low { box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+  .shadow-high { box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .premium-shadow { box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+  .premium-shadow-hover:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.08); transform: translateY(-4px); }
+  .custom-scrollbar::-webkit-scrollbar { height: 4px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+  .reading-column { max-width: 720px; margin-left: auto; margin-right: auto; }
+  ::selection { background-color: #d2e4ff; color: #002045; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-slide-in { animation: slideIn 0.4s ease-out forwards; }
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+  .modal-overlay { display: none; }
+  .modal-overlay.active { display: flex; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); z-index: 9999; transition: transform 0.4s ease; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .chat-typing-indicator { display: none; }
+  .chat-typing-indicator.active { display: flex; }
+  .typing-dot { width: 8px; height: 8px; border-radius: 50%; background: #0061a5; margin: 0 2px; animation: typingBounce 1.4s infinite ease-in-out; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+
+<!-- ==================== TOAST ==================== -->
+<div id="toast" class="toast bg-primary text-on-primary px-6 py-3 rounded-full shadow-high font-button text-sm z-[9999] whitespace-nowrap"></div>
+
+<!-- ==================== MODALS ==================== -->
+<div id="modal-search" class="modal-overlay fixed inset-0 z-[100] items-center justify-center bg-black/30 backdrop-blur-sm">
+  <div class="bg-surface-container-lowest rounded-2xl p-8 max-w-lg w-full mx-4 shadow-high animate-slide-in">
+    <div class="flex items-center justify-between mb-6"><h3 class="font-display text-headline-md text-primary">Buscar</h3><button onclick="closeModal('modal-search')" class="material-symbols-outlined text-on-surface-variant hover:text-primary">close</button></div>
+    <div class="relative"><input id="search-input" type="text" placeholder="Buscar noticias, servicios, lugares..." class="w-full bg-surface-container-low border-none rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-secondary/20 transition-all text-body-lg"/><span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span></div>
+    <div class="mt-4 flex flex-wrap gap-2"><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('home')">Noticias</span><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('vitrina')">Vitrina</span><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('chat')">AI Chat</span><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('servicio')">Servicios</span></div>
+  </div>
+</div>
+
+<div id="modal-report" class="modal-overlay fixed inset-0 z-[100] items-center justify-center bg-black/30 backdrop-blur-sm">
+  <div class="bg-surface-container-lowest rounded-2xl p-8 max-w-lg w-full mx-4 shadow-high animate-slide-in max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-6"><h3 class="font-display text-headline-md text-primary">Enviar Reporte Ciudadano</h3><button onclick="closeModal('modal-report')" class="material-symbols-outlined text-on-surface-variant hover:text-primary">close</button></div>
+    <form id="report-form" onsubmit="submitReport(event)" class="space-y-4">
+      <div><label class="block text-label-md font-bold text-primary mb-1">Titulo</label><input type="text" required placeholder="Describe brevemente tu reporte" class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"/></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Categoria</label><select class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"><option>Infraestructura</option><option>Seguridad</option><option>Medio Ambiente</option><option>Transito</option><option>Otro</option></select></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Descripcion</label><textarea rows="4" required placeholder="Cuentanos los detalles..." class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20 resize-none"></textarea></div>
+      <button type="submit" class="w-full py-4 bg-secondary text-on-secondary rounded-xl font-button hover:bg-primary transition-all">Enviar Reporte</button>
+    </form>
+  </div>
+</div>
+
+<div id="modal-register" class="modal-overlay fixed inset-0 z-[100] items-center justify-center bg-black/30 backdrop-blur-sm">
+  <div class="bg-surface-container-lowest rounded-2xl p-8 max-w-lg w-full mx-4 shadow-high animate-slide-in max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-6"><h3 class="font-display text-headline-md text-primary">Registrar Negocio</h3><button onclick="closeModal('modal-register')" class="material-symbols-outlined text-on-surface-variant hover:text-primary">close</button></div>
+    <form id="register-form" onsubmit="submitRegister(event)" class="space-y-4">
+      <div><label class="block text-label-md font-bold text-primary mb-1">Nombre del Negocio</label><input type="text" required placeholder="Ej: Cafe Central" class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"/></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Categoria</label><select class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"><option>Gastronomia</option><option>Moda & Textil</option><option>Servicios</option><option>Decoracion</option><option>Artesania</option></select></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Direccion</label><input type="text" required placeholder="Direccion en Temuco" class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"/></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Telefono WhatsApp</label><input type="tel" required placeholder="+56 9 XXXX XXXX" class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"/></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Descripcion</label><textarea rows="3" placeholder="Describe tu negocio..." class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20 resize-none"></textarea></div>
+      <button type="submit" class="w-full py-4 bg-secondary text-on-secondary rounded-xl font-button hover:bg-primary transition-all">Registrar Negocio</button>
+    </form>
+  </div>
+</div>
+
+<div id="modal-booking" class="modal-overlay fixed inset-0 z-[100] items-center justify-center bg-black/30 backdrop-blur-sm">
+  <div class="bg-surface-container-lowest rounded-2xl p-8 max-w-lg w-full mx-4 shadow-high animate-slide-in">
+    <div class="flex items-center justify-between mb-6"><h3 class="font-display text-headline-md text-primary">Reservar Consulta</h3><button onclick="closeModal('modal-booking')" class="material-symbols-outlined text-on-surface-variant hover:text-primary">close</button></div>
+    <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+      <div><label class="block text-label-md font-bold text-primary mb-1">Servicio</label><select class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"><option>Consulta Inicial ($25.000 CLP)</option><option>Limpieza y Profilaxis ($45.000 CLP)</option></select></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Fecha</label><input type="date" required class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"/></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Nombre Completo</label><input type="text" required placeholder="Tu nombre" class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"/></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Telefono</label><input type="tel" required placeholder="+56 9 XXXX XXXX" class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"/></div>
+      <button type="submit" class="w-full py-4 bg-secondary text-on-secondary rounded-xl font-button hover:bg-primary transition-all">Confirmar Reserva</button>
+      <p class="text-center text-body-sm text-on-surface-variant">Aun no se te cobrara nada</p>
+    </form>
+  </div>
+</div>
+
+<div id="modal-gallery" class="modal-overlay fixed inset-0 z-[100] items-center justify-center bg-black/70 backdrop-blur-sm">
+  <div class="max-w-4xl w-full mx-4 animate-slide-in text-center">
+    <button onclick="closeModal('modal-gallery')" class="absolute top-4 right-4 text-white text-4xl hover:scale-110 transition-transform">&times;</button>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmPE285ifMK67NohMQfu9UFePDcFvxpAuvrsJ0NQ_ET2S5cU7PD7Qq2Pelq0hyOA4iqBzv0_HNU9IPOUKKNm7ZM0Jw5HtHZ7UPp-RjuYlQ944UVO1kq1Nu7O7s9-pOXGcKkNFqmjKJDesRgbIzxJISn1vabRppYsmgNisvmjDr1xBefflSEVYkorMVcAH7ZqFJqaTrSjI6L2pBWCVGLQabpDfxKBGv3DJRqxuohs_HhVVyaIDuCtCXjVo2v3Jxn3L5u2D5mOsd5Q" class="w-full h-48 object-cover rounded-xl"/>
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuABa4JXuQXcy49VVlGEAGgy5WrzOVdIqiIJ48eoVanG-nFgUNYSfVHiaWPWceVrAUXF305AG0VMf-Vy3h9sLqaSBx3xK1TbpIJHCZ-cakg5onitqok_i2sNg-0ci9WNFmNnrO7dovidVoyYS0LjtW18yRzMtjxoEVSlofHP8eOJdmRkb9GArzURBc-M2Wsl2Dz2R3lUXbCnDu1XGyopMNwnkRbNVXBlS1IE9EZX_CWg7s3ursvk6fx0C6fu-UxsGGDMmGYjd_s5xg" class="w-full h-48 object-cover rounded-xl"/>
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIPFwqp6vFHLzSz_XmmwcfgeE_l7-7Cfhzd2bDWX6ZcpakaHSo3T3uLoJUH1-NPi2priax8v188FY-g6uc-Gp_xEHpVZ8T60pMDQOHlRaqpXDoTv8lT2CvglGqxC5Qj8G2YPCL5r1kjkL5jOOS0gxkRy4h8NP2kOGdK6UZ6qO1SqVKkNTChfWyKb_lvAY2E-Q5F7m1EjoLtc7AwUViXX1qgb1hK62fwCHCVh_31EIh02Una_ZvD2v35mBYPUGFXvIJZEoTxEFiig" class="w-full h-48 object-cover rounded-xl"/>
+    </div>
+  </div>
+</div>
+
+<div id="modal-connect" class="modal-overlay fixed inset-0 z-[100] items-center justify-center bg-black/30 backdrop-blur-sm">
+  <div class="bg-surface-container-lowest rounded-2xl p-8 max-w-sm w-full mx-4 shadow-high animate-slide-in text-center">
+    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4"><span class="material-symbols-outlined text-white text-3xl">public</span></div>
+    <h3 class="font-display text-headline-md text-primary mb-2">Unete a Temuco Digital</h3>
+    <p class="text-on-surface-variant mb-6">Conectate para recibir noticias personalizadas y acceder a beneficios exclusivos.</p>
+    <div class="space-y-3">
+      <button onclick="closeModal('modal-connect'); showToast('Conectado como invitado')" class="w-full py-4 bg-primary text-on-primary rounded-xl font-button hover:opacity-90 transition-all">Continuar como Invitado</button>
+      <button onclick="closeModal('modal-connect'); showToast('Registro enviado. Revisa tu correo.')" class="w-full py-4 bg-surface-container border-2 border-outline-variant/30 text-on-surface rounded-xl font-button hover:border-secondary transition-all">Registrarme</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOP NAVIGATION BAR ==================== -->
+<nav id="TopNavBar" class="fixed top-unit left-unit right-unit z-50 rounded-xl mt-unit mx-margin-mobile md:mx-margin-desktop glass-nav border border-on-primary/40 shadow-md transition-all duration-300">
+  <div class="flex justify-between items-center w-full px-gutter py-unit max-w-container-max mx-auto h-16">
+    <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+      <span class="font-display text-headline-md font-black text-primary">Temuco Digital</span>
+    </div>
+    <div class="hidden md:flex items-center gap-stack-lg">
+      <a href="#" data-page="noticia" class="nav-link font-display text-body-md text-on-surface-variant hover:text-secondary transition-colors pb-1 border-b-2 border-transparent">News</a>
+      <a href="#" data-page="vitrina" class="nav-link font-display text-body-md text-on-surface-variant hover:text-secondary transition-colors pb-1 border-b-2 border-transparent">Vitrina</a>
+      <a href="#" data-page="chat" class="nav-link font-display text-body-md text-on-surface-variant hover:text-secondary transition-colors pb-1 border-b-2 border-transparent">AI Chat</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <button onclick="openModal('modal-search')" class="hidden md:flex material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">search</button>
+      <button onclick="openModal('modal-connect')" class="px-6 py-2 bg-primary text-on-primary rounded-xl font-button hover:scale-95 active:scale-90 transition-all shadow-low">Connect</button>
+      <button onclick="toggleMobileMenu()" class="md:hidden material-symbols-outlined text-primary">menu</button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="md:hidden hidden px-gutter pb-4 flex flex-col gap-3">
+    <a href="#" data-page="noticia" class="nav-link block py-2 px-4 rounded-xl hover:bg-surface-container transition-colors font-button text-on-surface-variant">News</a>
+    <a href="#" data-page="vitrina" class="nav-link block py-2 px-4 rounded-xl hover:bg-surface-container transition-colors font-button text-on-surface-variant">Vitrina</a>
+    <a href="#" data-page="chat" class="nav-link block py-2 px-4 rounded-xl hover:bg-surface-container transition-colors font-button text-on-surface-variant">AI Chat</a>
+  </div>
+</nav>
+
+<!-- ==================== PAGE: HOME ==================== -->
+<section id="page-home" class="page-section active pt-24">
+  <!-- Hero -->
+  <div class="relative w-full h-[870px] overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVfGw4BiGqc0f743Ah24NeuJ5YoVAE93gu1L_xPlIqcA7gmbQum3CkQnj393cEXR4jRBQsHuxl4i6RnsJnIa83iCtk0E4dwxEn_Wg_WbShG_9jVsgM_KkWurPrupTfUAjyiZvk-wxatuHUlcCF3pm5TI6ifE0CBpnLxaE8fEya7NQRCnIqnj68ch5RXYN5gC0JzpiwHa4KvM4k14-6Ha60Y7ui0o4XmzVfsjGs5IJPgGWN8xAEd2UZncF6dJjQVdTYqHPg7bEf3Q')"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/40 to-transparent"></div>
+    <div class="relative h-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col justify-center items-start">
+      <div class="max-w-2xl space-y-stack-md">
+        <div class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-md font-bold uppercase tracking-wider">Actualidad Local</div>
+        <h1 class="font-display text-headline-lg-mobile md:text-display text-on-primary leading-none text-balance">Conectando a la Region de la Araucania con el Futuro</h1>
+        <p class="font-body-lg text-on-primary/80 max-w-lg">La plataforma lider de noticias, marketplace regional y asistencia con IA disenada exclusivamente para los ciudadanos de Temuco.</p>
+        <div class="flex flex-wrap gap-4 pt-4">
+          <button onclick="navigateTo('vitrina')" class="px-8 py-4 bg-secondary text-on-secondary rounded-xl font-button shadow-high hover:translate-y-[-2px] transition-all">Explorar Vitrina</button>
+          <button onclick="navigateTo('noticia')" class="px-8 py-4 bg-surface/10 backdrop-blur-md text-on-primary border border-on-primary/20 rounded-xl font-button hover:bg-surface/20 transition-all">Ultimas Noticias</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- News Grid -->
+  <section class="py-section-padding px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-stack-lg gap-4">
+      <div class="space-y-2"><h2 class="font-display text-headline-lg text-primary">Noticias Destacadas</h2><p class="text-on-surface-variant font-body-md">Lo que esta pasando hoy en Temuco y sus alrededores.</p></div>
+      <a href="#" onclick="navigateTo('noticia')" class="flex items-center gap-2 text-secondary font-bold hover:gap-4 transition-all">Ver todo <span class="material-symbols-outlined">arrow_forward</span></a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+      <div onclick="navigateTo('noticia')" class="md:col-span-8 group cursor-pointer">
+        <div class="relative h-[500px] rounded-xl overflow-hidden shadow-low bg-surface-container">
+          <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAaemmFgTsRCh7DZK7smJMaOLNqbk1c2eYT-Bm49NJf2TYqEwTlDLf5VtLL6PCm_xWLyxJLna-Xr_XHLfm6_2nKJebxExPNdzJe0WG1K3f6r4wU_ZYooT2T2kejHy5KXTksfuS5VTO298abmP3_Hgt-dLrnhqCWx5xOzDfL7xk5MVoXkImSC80e3pMJe5qe0--rHMhwS1XhuicIogyO5Q3PHa6qHYq9v3-4JMdsi4X2BboHZfPpSEaDG2HQCZayg14Q9rmdZOI_hw')"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-stack-lg"><span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full text-label-md font-bold mb-4 inline-block">Sustentabilidad</span><h3 class="font-display text-headline-md md:text-headline-lg text-white mb-stack-sm leading-tight">Inauguracion de Parque Isla Cautin: Un pulmon verde para la ciudad</h3><p class="text-white/80 line-clamp-2 max-w-xl font-body-md">El nuevo espacio publico cuenta con mas de 20 hectareas destinadas al deporte, la recreacion y la conservacion de la biodiversidad local.</p></div>
+        </div>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-gutter">
+        <div onclick="navigateTo('noticia')" class="group cursor-pointer bg-surface-container-lowest rounded-xl p-4 shadow-low flex gap-4 items-center hover:bg-surface-container-low transition-colors border border-outline-variant/10">
+          <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden"><div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDxpF0p-4Lq2NAtqXRAsp2jhOPJnBsKEUvNwn-UzziKBHoUmpeRHx9CpG50eRRHu3a4LlObIqvOuS-skBYNvpxLGL64OITrKSxU8S1mPSF42UcjOc_ky_5Y4nhe87GRcWP5K6-flL2N8SischtZ_X2TBKn0a_7HH5JGBgISqo3vpn-E5htYzQskXbnVMxwuDhW7_YFMQ-XD46v0ADBdBRVM3mB18-Ju-E_j7EmxKQpV6MYc22ldiEbBfeiytlKCFuyTci7uLTpwtw')"></div></div>
+          <div class="flex-1"><span class="text-secondary text-label-md font-bold uppercase block mb-1">Tecnologia</span><h4 class="font-headline-md text-body-md font-bold text-on-surface line-clamp-2 group-hover:text-secondary transition-colors">Temuco implementa nuevos sensores de aire</h4></div>
+        </div>
+        <div onclick="navigateTo('noticia')" class="group cursor-pointer bg-surface-container-lowest rounded-xl p-4 shadow-low flex gap-4 items-center hover:bg-surface-container-low transition-colors border border-outline-variant/10">
+          <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden"><div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBKB6bvFK81QW4hkxdjQLGB28wEKkgvixZpSmMlH9XTnVwho5as4GGf-UiH9Tsu0C7i5QRteORlxUXRLraYDHGmxKAa0yNMwZLKJYIPoNeogh6cY6H_vz6s46OjyGSZpmGdzsZneKpGiRwLZeWNCRtAcd1gCYTr7TwEKKUgv_DbGPhjoD7ADZTozMKxrPCHJHXafTaCzpSQqr3qxm9ZmOoKookQ5mEnzJAXnia7i4CDcg9KDTKsM2FW6Jc_ug73jTINX3Psc83fxA')"></div></div>
+          <div class="flex-1"><span class="text-secondary text-label-md font-bold uppercase block mb-1">Emprendimiento</span><h4 class="font-headline-md text-body-md font-bold text-on-surface line-clamp-2 group-hover:text-secondary transition-colors">Vitrina Digital impulsa a 50 nuevas artesanas</h4></div>
+        </div>
+        <div onclick="navigateTo('noticia')" class="group cursor-pointer bg-surface-container-lowest rounded-xl p-4 shadow-low flex gap-4 items-center hover:bg-surface-container-low transition-colors border border-outline-variant/10">
+          <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden"><div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD15wFF04cPQ44bZYHW7cNKZIMiwA7XkT3jje0K6l6iSamxtBziQr15LU6_B65c2yiu58ug4AxBGnDIkuSKLyXuu5VJLXUb-PVifBjKYQU4-kqQ2xnIWh5TJT9VP1l6kVKxspm4gw_KEREhdpQfjudfPpUv1-kCVHZBIwsMOM92aKMezx-CowvqDd8nZv6vzi6m_JFZurazbI4oryo9MbFjJuJYNdqPUN-OvVw6F3KicwqAZx-CSCjuVWhsX2gTVyO1W0lWzqsCGQ')"></div></div>
+          <div class="flex-1"><span class="text-secondary text-label-md font-bold uppercase block mb-1">Deportes</span><h4 class="font-headline-md text-body-md font-bold text-on-surface line-clamp-2 group-hover:text-secondary transition-colors">Deportes Temuco busca el liderato este fin de semana</h4></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community & WhatsApp -->
+  <section class="bg-surface-container-low py-section-padding">
+    <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+      <div class="bg-surface-container-lowest p-stack-lg rounded-xl shadow-low border border-outline-variant/20 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-stack-md text-primary"><span class="material-symbols-outlined text-4xl">record_voice_over</span><h2 class="font-display text-headline-md">Voz Ciudadana</h2></div>
+          <p class="text-on-surface-variant mb-stack-md font-body-md leading-relaxed">Tienes algo que reportar? Envia tus denuncias, comentarios o sugerencias directamente a nuestra redaccion. Tu voz es el motor de Temuco Digital.</p>
+          <div class="bg-surface-container p-4 rounded-xl mb-stack-md italic text-on-surface/70 border-l-4 border-secondary">"Excelente iniciativa para mantenernos informados sobre los cortes de agua programados." - Vecino de Sector Poniente.</div>
+        </div>
+        <button onclick="openModal('modal-report')" class="w-full py-4 border-2 border-secondary text-secondary rounded-xl font-button hover:bg-secondary hover:text-on-secondary transition-all flex items-center justify-center gap-2"><span class="material-symbols-outlined">send</span>Enviar Reporte</button>
+      </div>
+      <div class="bg-surface-container-lowest p-stack-lg rounded-xl shadow-low border border-outline-variant/20 flex flex-col justify-between overflow-hidden relative">
+        <div class="absolute -right-8 -top-8 text-primary/5 select-none pointer-events-none"><span class="material-symbols-outlined text-[160px]">forum</span></div>
+        <div>
+          <div class="flex items-center gap-3 mb-stack-md text-[#25D366]"><span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">chat</span><h2 class="font-display text-headline-md text-primary">Comunidad WhatsApp</h2></div>
+          <p class="text-on-surface-variant mb-stack-md font-body-md leading-relaxed">Unete a nuestros canales oficiales por sector y recibe alertas de trafico, clima y noticias de ultimo minuto en tu celular.</p>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-background rounded-lg border border-outline-variant/10"><span class="font-bold">Sector Centro - Labranza</span><span class="px-2 py-1 bg-tertiary-fixed text-[10px] rounded uppercase font-black">Activo</span></div>
+            <div class="flex items-center justify-between p-3 bg-background rounded-lg border border-outline-variant/10"><span class="font-bold">Avenida Alemania - Poniente</span><span class="px-2 py-1 bg-tertiary-fixed text-[10px] rounded uppercase font-black">Activo</span></div>
+          </div>
+        </div>
+        <button onclick="openWhatsApp('56912345678','Hola! Quiero unirme a la comunidad de Temuco Digital')" class="w-full mt-stack-md py-4 bg-[#25D366] text-white rounded-xl font-button hover:scale-95 transition-all flex items-center justify-center gap-2 shadow-md"><span class="material-symbols-outlined">groups</span>Unirse a la Comunidad</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Chat CTA -->
+  <section class="py-section-padding px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
+    <div class="bg-primary p-stack-lg md:p-24 rounded-xl shadow-high text-on-primary relative overflow-hidden">
+      <div class="relative z-10 space-y-stack-md">
+        <div class="mx-auto w-16 h-16 bg-on-primary-container text-primary rounded-full flex items-center justify-center mb-stack-md"><span class="material-symbols-outlined text-3xl">smart_toy</span></div>
+        <h2 class="font-display text-headline-lg">Buscas algo especifico?</h2>
+        <p class="font-body-lg text-on-primary/70 max-w-2xl mx-auto">Nuestro asistente virtual inteligente conoce todo sobre Temuco: desde tramites municipales hasta el mejor restaurante de comida tipica.</p>
+        <div class="pt-4"><button onclick="navigateTo('chat')" class="px-10 py-4 bg-on-primary text-primary rounded-xl font-button shadow-low hover:bg-secondary-fixed transition-colors">Chatear con AI Temuco</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant/30">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-margin-mobile md:px-margin-desktop py-section-padding max-w-container-max mx-auto">
+      <div class="md:col-span-1 space-y-stack-sm"><span class="font-display text-headline-md font-bold text-primary">Temuco Digital</span><p class="text-on-surface-variant text-body-sm pr-4">La nueva era de la informacion ciudadana para la Region de la Araucania. Precision y cercania en cada noticia.</p></div>
+      <div class="flex flex-col gap-stack-sm"><span class="text-primary font-bold text-label-md uppercase tracking-widest">Navegacion</span><a href="#" onclick="navigateTo('home')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Home</a><a href="#" onclick="navigateTo('noticia')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Noticias</a><a href="#" onclick="navigateTo('vitrina')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Vitrina</a><a href="#" onclick="navigateTo('chat')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">AI Chat</a></div>
+      <div class="flex flex-col gap-stack-sm"><span class="text-primary font-bold text-label-md uppercase tracking-widest">Legal</span><a href="#" onclick="showToast('Politica de Privacidad')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Privacy Policy</a><a href="#" onclick="showToast('Terminos de Servicio')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Terms of Service</a></div>
+      <div class="flex flex-col gap-stack-sm"><span class="text-primary font-bold text-label-md uppercase tracking-widest">Siguenos</span><div class="flex gap-4"><a href="#" onclick="sharePage('twitter')" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-secondary-fixed transition-colors"><span class="material-symbols-outlined text-primary">share</span></a><a href="#" onclick="sharePage('copy')" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-secondary-fixed transition-colors"><span class="material-symbols-outlined text-primary">link</span></a></div></div>
+    </div>
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-unit border-t border-outline-variant/10 text-center"><p class="text-on-surface-variant text-body-sm">&copy; 2024 Temuco Digital. All rights reserved.</p></div>
+  </footer>
+</section>
+
+<!-- ==================== PAGE: NOTICIA ==================== -->
+<section id="page-noticia" class="page-section pt-24">
+  <main class="pt-8 pb-section-padding">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-stack-md">
+      <div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+        <span onclick="navigateTo('home')" class="hover:text-primary cursor-pointer transition-colors">Home</span>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <span class="hover:text-primary cursor-pointer transition-colors">News</span>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <span class="text-primary font-bold">Local Development</span>
+      </div>
+    </div>
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <article class="lg:col-span-8">
+        <header class="mb-stack-lg">
+          <h1 class="font-display text-headline-lg-mobile md:text-display text-primary leading-tight mb-stack-md">La Transformacion Tecnologica de la Region de la Araucania</h1>
+          <div class="flex flex-wrap items-center gap-stack-md py-stack-sm border-y border-outline-variant/20">
+            <div class="flex items-center gap-2"><div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH2MblH7rj-lMFqBmQ3EF4GuSk330reO86WUEfwpLCjQP38_v_FnbvOZgSnQaobyDLb5_aZ6HO9UHaBTL2qRtRaJ6nUNccoEWOmGl3MqklhshUQrWZ1e5v1vRJAF8_qHo90gQAHNkrSBjF9y3E2NABQMMnStnSskulJVH8YqzCkbCPH-VEJo5jd0IyzR5buJsXzPhB3qkfmdOuYzynv_Z10nMyAg73FGAHZUOqEQekQo513Qn2O0nuFYlTL6WUk3B1nK11wzZXIQ"/></div><div><p class="font-label-md text-label-md text-on-surface font-bold">Sofia Henriquez</p><p class="text-body-sm text-on-surface-variant">Editorial Lead</p></div></div>
+            <div class="h-6 w-px bg-outline-variant/30 hidden md:block"></div>
+            <div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span>Octubre 24, 2024</span></div>
+            <div class="h-6 w-px bg-outline-variant/30 hidden md:block"></div>
+            <div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md"><span class="material-symbols-outlined text-[18px]">schedule</span><span>6 min lectura</span></div>
+          </div>
+        </header>
+        <figure class="mb-stack-lg">
+          <div class="rounded-xl overflow-hidden shadow-md"><img class="w-full aspect-video object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAWS3sS5y7UVhm2wjPEBjq71idmkGWdGcDTIUa7iHE1ZNWZMG7gdDF8d8bDpKwx-ow1Jm1viRevw3S0aKooT1ahp5DxidZ6qModth6eKsIgMW7w99wT1n1CIWoauuyDQXpZkmmAROr6UZXva1vn9EVKheOPmWQW07OLFb-mf5CVtaPt-gN0AoQUArsihcCZ3DWZ1giGimMY6XImBsXOc2ayWtR18_fNki5xxbMMTCN_ZW-lGDIvt0izMp7CZowlu_vTsGK9ic0mQ"/></div>
+          <figcaption class="mt-4 text-center text-body-sm text-on-surface-variant italic">La modernizacion urbana de Temuco marca un hito en el desarrollo digital del sur de Chile.</figcaption>
+        </figure>
+        <div class="reading-column">
+          <div class="space-y-stack-md text-body-lg font-body-lg text-on-background leading-relaxed">
+            <p>En el corazon de la Region de la Araucania, una revolucion silenciosa esta tomando forma. Lo que antes era exclusivamente un polo agricola y forestal, se esta transformando rapidamente en un ecosistema digital vibrante que atrae talento de todo el pais.</p>
+            <p>Los ultimos indicadores del Ministerio de Ciencia y Tecnologia muestran un incremento del 45% en la creacion de startups de base tecnologica en Temuco durante el ultimo bienio. Este crecimiento no es casualidad; es el resultado de una colaboracion estrategica entre universidades locales, el sector privado y el gobierno regional.</p>
+            <blockquote class="my-stack-lg px-gutter py-stack-md border-l-4 border-secondary bg-surface-container-low rounded-r-xl"><p class="font-display text-headline-md italic text-primary leading-snug">"La Araucania ya no es solo tierra y tradicion; hoy es un codigo fuente que se escribe desde el sur para el mundo entero."</p><cite class="block mt-stack-sm font-label-md text-label-md text-secondary-fixed-variant not-italic font-bold">— Roberto Smith, Director de Innovacion Regional</cite></blockquote>
+            <h2 class="font-display text-headline-md text-primary mt-stack-lg mb-stack-sm">El auge del Marketplace Digital</h2>
+            <p>Uno de los pilares de esta transformacion ha sido la digitalizacion del comercio local. Plataformas como Temuco Digital han permitido que artesanos y productores locales accedan a mercados globales, eliminando intermediarios y aumentando los margenes de ganancia en mas de un 30%.</p>
+            <div class="grid grid-cols-2 gap-gutter my-stack-lg">
+              <div class="rounded-xl overflow-hidden shadow-sm aspect-square bg-surface-container"><img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYCki5vO5WjJFA2PCkPRIvM2sUGdTbuuhFX_oZbe1ddrAfuv3g_5QFCRRalN0gM-cevtFcNAniUqdieOCk7Q-hClkvou5IDNjuaB4ss2xwlNyf2SUmm07puc_wBb7ckyX0RrX0sloesxTZfSTNFwjJoaYw1cxM2ZkJvqV57QegPhscesbw-pn4ebrn6ehijZ8TGuSNhchTBcoy9kuNusk_az6spRuhRlUigV6794czsiK_U-YAZiHAFOtdvHRUEQ7gaJJL3Z9sEQ"/></div>
+              <div class="rounded-xl overflow-hidden shadow-sm aspect-square bg-surface-container"><img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALdFeXwz6HKOkRRBZM2dqmTnpTP0xZTCx7FTGlsZ8Qya7Griiwb-BAbUVwnd1vFXrl6jml-DuLTickZvA3Lv0eY5YMMgzVegNNgM8OUfikdviebCi67K_gMaZZ_QTWWINBHeO4ALHun7TFZJqUQ-_PStt7bitVN9ohQNbDZDcEf5ve3YBZvEmha7QMcJ6B_56gcO_xzLjbiFlthgwB35XNhpHWAUJZuYj97EVZyIHr315tbISsB9EeTk-QJeuBv7b4b0h95KIF1Q"/></div>
+            </div>
+            <p>Sin embargo, los desafios persisten. La brecha de conectividad en zonas rurales sigue siendo la principal barrera para que este desarrollo sea verdaderamente inclusivo. Las autoridades han prometido una inversion historica en infraestructura de fibra optica para finales de 2025.</p>
+            <div class="p-gutter bg-secondary-fixed/30 rounded-xl mt-stack-lg flex items-start gap-stack-md border border-secondary-fixed"><span class="material-symbols-outlined text-secondary scale-125 pt-1" style="font-variation-settings: 'FILL' 1">info</span><div><h4 class="font-display text-label-md font-bold text-on-secondary-fixed-variant mb-1">Nota del Editor</h4><p class="text-body-sm text-on-secondary-fixed-variant opacity-80">Esta es la primera parte de nuestra serie especial "Futuro Araucania", donde exploramos los cambios sociodemograficos impulsados por la tecnologia.</p></div></div>
+          </div>
+          <div class="mt-stack-lg pt-stack-md border-t border-outline-variant/30 flex flex-wrap gap-2">
+            <span onclick="navigateTo('home')" class="px-4 py-1.5 bg-surface-variant text-on-surface-variant rounded-full text-body-sm font-medium hover:bg-secondary-fixed hover:text-secondary transition-colors cursor-pointer">Tecnologia</span>
+            <span onclick="navigateTo('home')" class="px-4 py-1.5 bg-surface-variant text-on-surface-variant rounded-full text-body-sm font-medium hover:bg-secondary-fixed hover:text-secondary transition-colors cursor-pointer">Desarrollo Regional</span>
+            <span onclick="navigateTo('home')" class="px-4 py-1.5 bg-surface-variant text-on-surface-variant rounded-full text-body-sm font-medium hover:bg-secondary-fixed hover:text-secondary transition-colors cursor-pointer">Temuco</span>
+            <span onclick="navigateTo('home')" class="px-4 py-1.5 bg-surface-variant text-on-surface-variant rounded-full text-body-sm font-medium hover:bg-secondary-fixed hover:text-secondary transition-colors cursor-pointer">Startups</span>
+          </div>
+          <div class="mt-stack-lg flex items-center justify-between p-stack-md bg-surface-container-highest/30 rounded-xl">
+            <span class="font-label-md text-label-md font-bold text-on-surface">Te gusto este articulo?</span>
+            <div class="flex gap-stack-sm">
+              <button onclick="sharePage('twitter')" class="w-10 h-10 rounded-full flex items-center justify-center bg-white shadow-sm hover:text-secondary transition-all"><svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></button>
+              <button onclick="sharePage('linkedin')" class="w-10 h-10 rounded-full flex items-center justify-center bg-white shadow-sm hover:text-secondary transition-all"><svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></button>
+              <button onclick="sharePage('copy')" class="w-10 h-10 rounded-full flex items-center justify-center bg-white shadow-sm hover:text-secondary transition-all"><span class="material-symbols-outlined text-[20px]">link</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <aside class="lg:col-span-4 space-y-stack-lg">
+        <div class="p-gutter bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10">
+          <h3 class="font-display text-label-md font-bold text-primary mb-stack-sm">Buscar Noticias</h3>
+          <div class="relative"><input class="w-full bg-surface-container-low border-none rounded-xl py-3 pl-10 pr-4 focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="Topics, keywords..." type="text"/><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span></div>
+        </div>
+        <div class="space-y-stack-md">
+          <div class="flex items-center justify-between"><h3 class="font-display text-headline-md text-primary">Ultimas Noticias</h3><a href="#" onclick="navigateTo('home')" class="text-body-sm font-bold text-secondary hover:underline">Ver todas</a></div>
+          <div class="space-y-stack-sm">
+            <a href="#" onclick="navigateTo('noticia')" class="group block p-stack-sm hover:bg-surface-container-low rounded-xl transition-all"><div class="flex gap-4"><div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpaG16NWf8AyqjZVb8fDzY6gp4lDEJHGmuhuzWCeCW6pMkm6qdfhijiV_3cbiSF-jd0sMDbtuDA8_3Moy3Fij9k_MkuFY36U7fHB3X3m8jkpVbj5XdrYcrtn9jH0fT8pQfhJP5pFmjKtBGYgd0m_hQUz0h_mX0WauNWoZAJTBkIr13wM_D3uwLhSbd5KVebgisozcaV4u2_7LX8lImWMHStthI0RROGjut7fHsFKXlUGjZca97SwNAPF0-CGu3omtAw9M2WTCDNw"/></div><div><h4 class="font-display text-body-md font-bold text-on-surface group-hover:text-secondary leading-tight line-clamp-2">Electromovilidad llega a los barrios perifericos de Temuco</h4><p class="text-body-sm text-on-surface-variant mt-1">Hace 2 horas</p></div></div></a>
+            <a href="#" onclick="navigateTo('noticia')" class="group block p-stack-sm hover:bg-surface-container-low rounded-xl transition-all"><div class="flex gap-4"><div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDodinGvCLLlt3duUBkISJo5qUlevav95EUO4CmE8b6q85M7mvxsp6oRpj7Dff2aWZvZeVeh37mcxmMLBWEF_0sbQZ9mWGXRnQtOb8QyAmaC0hcHaxbwlNDeQEWXal8XDNkiGQdc5XXWa51RBJoG0NueBm0soy7kGf1D3yFrlM8H_gjaOeconpnslMaAr520zWq2nT9CjlCvnvEW4g1uFAPKKsRm09SJLEr9tqILudy6v_ejJlLJecnSB2xQ5NA1IeEZvK-b5J3Hg"/></div><div><h4 class="font-display text-body-md font-bold text-on-surface group-hover:text-secondary leading-tight line-clamp-2">Feria Pinto se digitaliza: Nuevos pagos con QR</h4><p class="text-body-sm text-on-surface-variant mt-1">Hace 5 horas</p></div></div></a>
+            <a href="#" onclick="navigateTo('noticia')" class="group block p-stack-sm hover:bg-surface-container-low rounded-xl transition-all"><div class="flex gap-4"><div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-Skag_e4_UrpWgcw13sL_8362AySFu0FSX894TWT_Xi3w7k3OjazQ5XaJ1519E98yupjrjk-RPN8besGo36tEsfqQd05Oe4cTzNBZxqdY24v1NRY9Qhnx2cxDwSEpcsegFQke0Hheh2ob5og7GwQZKVNpkQbBieoBL0XcQ3HgWwl57MAyUYleQoj_UeUNtEAIlT8qr5woxo7vPMAu0Uv170KnWp1tbqjvLzwsZyUU2ppUQUJoSe8C9p9qPJ6OyHrryiFD2MbHsQ"/></div><div><h4 class="font-display text-body-md font-bold text-on-surface group-hover:text-secondary leading-tight line-clamp-2">Nuevo Centro de Innovacion abrira sus puertas en Labranza</h4><p class="text-body-sm text-on-surface-variant mt-1">Ayer</p></div></div></a>
+          </div>
+        </div>
+        <div class="relative group cursor-pointer">
+          <div class="absolute inset-0 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors"></div>
+          <div class="relative p-gutter text-center border-2 border-dashed border-outline-variant/30 rounded-xl overflow-hidden">
+            <p class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant opacity-60 mb-stack-sm">Publicidad</p>
+            <img class="w-full h-40 object-cover rounded-lg mb-stack-sm shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkpjwU49AojQX2htSJ5M4H2wppTCqf4PyzgftF00uFhbxbxTf4sNIFxPuWLh620CjkDWp617JTXyjH1O081uuiDVGKJqJBYWMeWEmZdWrEqHs_lo0Cj3jeQNp4_yxkIMs36aMwfe3xTdBjsVkZto95EYD7K7Ib9YFOnOrOwFDws2haP730ulvoPA9pon0VWcYagMlUidtqWiaMrpk7UkWuU6BJVes_NBg9jL0IZ60xINROf7o1hjDdPN_5VXSqsQtHqRZsBi38pQ"/>
+            <p class="font-display text-body-md font-bold text-primary">Navega a la velocidad de la luz</p>
+            <p class="text-body-sm text-on-surface-variant mb-stack-md">Conectate con el plan hogar desde $19.990</p>
+            <button onclick="showToast('Redirigiendo al proveedor...')" class="bg-primary text-on-primary px-stack-md py-2 rounded-full font-button text-button w-full">Saber Mas</button>
+          </div>
+        </div>
+        <div class="p-gutter bg-secondary-fixed/20 rounded-xl border border-secondary-fixed shadow-sm">
+          <span class="material-symbols-outlined text-secondary mb-2" style="font-variation-settings: 'FILL' 1">mail</span>
+          <h3 class="font-display text-headline-md text-primary mb-2">Morning Digest</h3>
+          <p class="text-body-sm text-on-surface-variant mb-stack-md">Recibe las noticias mas importantes de la manana directamente en tu correo.</p>
+          <div class="space-y-stack-sm">
+            <input id="newsletter-email" class="w-full bg-white border-outline-variant/30 rounded-xl py-2.5 px-4 text-body-sm focus:ring-2 focus:ring-secondary/20 transition-all" placeholder="tu@email.com" type="email"/>
+            <button onclick="subscribeNewsletter()" class="w-full bg-secondary text-on-secondary py-2.5 rounded-xl font-button text-button hover:bg-primary transition-colors">Suscribirme</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="bg-surface-container-lowest border-t border-outline-variant/30">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-padding">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg">
+        <div class="md:col-span-1"><span class="font-display text-headline-md font-bold text-primary block mb-stack-md">Temuco Digital</span><p class="text-on-surface-variant font-body-sm text-body-sm max-w-xs">La fuente de informacion mas confiable y el mercado digital mas dinamico de la Region de la Araucania.</p></div>
+        <div><h4 class="font-display text-label-md font-bold text-primary mb-stack-sm">Explora</h4><ul class="space-y-2 text-on-surface-variant font-body-sm text-body-sm"><li><a href="#" onclick="navigateTo('home')" class="hover:text-secondary transition-colors">Noticias Locales</a></li><li><a href="#" onclick="navigateTo('vitrina')" class="hover:text-secondary transition-colors">Vitrina Regional</a></li><li><a href="#" onclick="showToast('Eventos - Proximamente')" class="hover:text-secondary transition-colors">Eventos</a></li><li><a href="#" onclick="showToast('Turismo - Proximamente')" class="hover:text-secondary transition-colors">Turismo</a></li></ul></div>
+        <div><h4 class="font-display text-label-md font-bold text-primary mb-stack-sm">Compania</h4><ul class="space-y-2 text-on-surface-variant font-body-sm text-body-sm"><li><a href="#" onclick="showToast('About Us')" class="hover:text-secondary transition-colors">About Us</a></li><li><a href="#" onclick="showToast('Advertise')" class="hover:text-secondary transition-colors">Advertise</a></li><li><a href="#" onclick="showToast('Contact')" class="hover:text-secondary transition-colors">Contact</a></li></ul></div>
+        <div><h4 class="font-display text-label-md font-bold text-primary mb-stack-sm">Legal</h4><ul class="space-y-2 text-on-surface-variant font-body-sm text-body-sm"><li><a href="#" onclick="showToast('Politica de Privacidad')" class="hover:text-secondary transition-colors">Privacy Policy</a></li><li><a href="#" onclick="showToast('Terminos de Servicio')" class="hover:text-secondary transition-colors">Terms of Service</a></li></ul></div>
+      </div>
+      <div class="mt-stack-lg pt-stack-md border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-stack-md"><p class="font-body-sm text-body-sm text-on-surface-variant">&copy; 2024 Temuco Digital. All rights reserved.</p></div>
+    </div>
+  </footer>
+</section>
+
+<!-- ==================== PAGE: VITRINA ==================== -->
+<section id="page-vitrina" class="page-section pt-24">
+  <main class="flex-grow pt-8 pb-section-padding px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <section class="mb-stack-lg"><h1 class="font-display text-display mb-stack-sm text-primary">Vitrina Comercial</h1><p class="font-body-lg text-on-surface-variant max-w-2xl">Descubre lo mejor del comercio local en Temuco. Desde artesania tradicional hasta servicios tecnologicos modernos, todo en un solo lugar.</p></section>
+    <section class="mb-stack-lg overflow-x-auto custom-scrollbar pb-unit">
+      <div class="flex gap-stack-sm min-w-max" id="category-filters">
+        <button class="filter-btn flex items-center gap-2 px-stack-md py-stack-sm bg-primary text-on-primary rounded-full font-button transition-all" data-cat="todos"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Todos</span></button>
+        <button class="filter-btn flex items-center gap-2 px-stack-md py-stack-sm bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant rounded-full font-button transition-all" data-cat="gastronomia"><span class="material-symbols-outlined text-[20px]">restaurant</span><span>Gastronomia</span></button>
+        <button class="filter-btn flex items-center gap-2 px-stack-md py-stack-sm bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant rounded-full font-button transition-all" data-cat="moda"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span>Moda &amp; Textil</span></button>
+        <button class="filter-btn flex items-center gap-2 px-stack-md py-stack-sm bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant rounded-full font-button transition-all" data-cat="servicios"><span class="material-symbols-outlined text-[20px]">build</span><span>Servicios</span></button>
+        <button class="filter-btn flex items-center gap-2 px-stack-md py-stack-sm bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant rounded-full font-button transition-all" data-cat="decoracion"><span class="material-symbols-outlined text-[20px]">home</span><span>Decoracion</span></button>
+        <button class="filter-btn flex items-center gap-2 px-stack-md py-stack-sm bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant rounded-full font-button transition-all" data-cat="artesania"><span class="material-symbols-outlined text-[20px]">palette</span><span>Artesania</span></button>
+      </div>
+    </section>
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="vitrina-grid">
+    </section>
+    <section class="mt-section-padding p-stack-lg rounded-[32px] bg-primary text-on-primary flex flex-col md:flex-row items-center gap-stack-lg overflow-hidden relative">
+      <div class="absolute inset-0 opacity-10"></div>
+      <div class="relative z-10 flex-1"><h2 class="font-display text-headline-lg mb-stack-sm">Tienes un negocio en Temuco?</h2><p class="font-body-lg text-primary-fixed-dim">Unete a nuestra vitrina y llega a miles de clientes potenciales. Digitalizamos el comercio de nuestra region.</p></div>
+      <div class="relative z-10 flex flex-col sm:flex-row gap-stack-sm">
+        <button onclick="openModal('modal-register')" class="bg-secondary-container text-on-secondary-container px-stack-lg py-stack-sm rounded-xl font-button shadow-lg hover:scale-105 transition-all">Registrar Negocio</button>
+        <button onclick="showToast('Mas informacion sobre como funciona la vitrina comercial')" class="bg-white/10 backdrop-blur-md text-on-primary border border-white/20 px-stack-lg py-stack-sm rounded-xl font-button hover:bg-white/20 transition-all">Saber mas</button>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-surface-container-lowest border-t border-outline-variant/30 py-section-padding px-margin-mobile md:px-margin-desktop">
+    <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-stack-lg">
+      <div class="space-y-stack-sm"><span class="font-display text-headline-md font-bold text-primary">Temuco Digital</span><p class="font-body-sm text-on-surface-variant max-w-xs">Conectando la capital de La Araucania con el futuro digital. Noticias, comercio y comunidad.</p></div>
+      <div class="space-y-stack-sm flex flex-col"><h4 class="font-button text-primary">Navegacion</h4><a href="#" onclick="navigateTo('home')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">Noticias</a><a href="#" onclick="navigateTo('vitrina')" class="font-body-sm text-primary underline">Vitrina</a><a href="#" onclick="showToast('Eventos - Proximamente')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">Eventos</a></div>
+      <div class="space-y-stack-sm flex flex-col"><h4 class="font-button text-primary">Nosotros</h4><a href="#" onclick="showToast('About Us')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">About Us</a><a href="#" onclick="showToast('Advertise')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">Advertise</a><a href="#" onclick="showToast('Contact')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">Contact</a></div>
+      <div class="space-y-stack-sm flex flex-col"><h4 class="font-button text-primary">Legal</h4><a href="#" onclick="showToast('Politica de Privacidad')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">Privacy Policy</a><a href="#" onclick="showToast('Terminos de Servicio')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">Terms of Service</a></div>
+    </div>
+    <div class="max-w-container-max mx-auto mt-stack-lg pt-stack-md border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-stack-sm">
+      <span class="font-body-sm text-on-surface-variant opacity-80">&copy; 2024 Temuco Digital. All rights reserved.</span>
+      <div class="flex gap-stack-md">
+        <a href="#" onclick="sharePage('facebook')" class="material-symbols-outlined text-outline hover:text-secondary transition-colors">facebook</a>
+        <a href="#" onclick="sharePage('twitter')" class="material-symbols-outlined text-outline hover:text-secondary transition-colors">share</a>
+        <a href="#" onclick="sharePage('copy')" class="material-symbols-outlined text-outline hover:text-secondary transition-colors">mail</a>
+      </div>
+    </div>
+  </footer>
+  <button onclick="navigateTo('chat')" class="fixed bottom-margin-desktop right-margin-desktop bg-primary text-on-primary w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40">
+    <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+  </button>
+</section>
+
+<!-- ==================== PAGE: SERVICIO ==================== -->
+<section id="page-servicio" class="page-section pt-24">
+  <main class="pt-8 pb-section-padding px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="mb-stack-lg">
+      <div class="flex items-center gap-2 text-on-surface-variant font-body-sm mb-4">
+        <span class="material-symbols-outlined text-[16px]">home</span><span onclick="navigateTo('home')" class="cursor-pointer hover:text-primary">Home</span>
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span><span onclick="navigateTo('vitrina')" class="cursor-pointer hover:text-primary">Vitrina</span>
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="text-secondary font-medium">Dental Excellence Clinic</span>
+      </div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg mb-2">Dental Excellence Clinic</h1>
+          <div class="flex items-center gap-4 text-on-surface-variant">
+            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">star</span><span class="font-bold text-on-surface">4.9</span><span>(128 Reviews)</span></div>
+            <span class="text-outline-variant">&bull;</span>
+            <div class="flex items-center gap-1"><span class="material-symbols-outlined text-secondary">location_on</span><span>Av. Alemania 0890, Temuco</span></div>
+          </div>
+        </div>
+        <div class="flex gap-stack-sm">
+          <button onclick="sharePage('copy')" id="btn-share-servicio" class="flex items-center gap-2 px-4 py-2 bg-surface-container-low rounded-full hover:bg-surface-container-high transition-colors text-label-md"><span class="material-symbols-outlined text-on-surface">share</span>Share</button>
+          <button onclick="toggleSave()" id="btn-save" class="flex items-center gap-2 px-4 py-2 bg-surface-container-low rounded-full hover:bg-surface-container-high transition-colors text-label-md"><span class="material-symbols-outlined text-on-surface">favorite</span>Save</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-4 h-[500px] mb-stack-lg rounded-2xl overflow-hidden">
+      <div class="md:col-span-2 md:row-span-2 relative group cursor-pointer overflow-hidden"><div class="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors z-10"></div><div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCmPE285ifMK67NohMQfu9UFePDcFvxpAuvrsJ0NQ_ET2S5cU7PD7Qq2Pelq0hyOA4iqBzv0_HNU9IPOUKKNm7ZM0Jw5HtHZ7UPp-RjuYlQ944UVO1kq1Nu7O7s9-pOXGcKkNFqmjKJDesRgbIzxJISn1vabRppYsmgNisvmjDr1xBefflSEVYkorMVcAH7ZqFJqaTrSjI6L2pBWCVGLQabpDfxKBGv3DJRqxuohs_HhVVyaIDuCtCXjVo2v3Jxn3L5u2D5mOsd5Q')"></div></div>
+      <div class="md:col-span-1 md:row-span-1 relative group cursor-pointer overflow-hidden"><div class="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors z-10"></div><div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuABa4JXuQXcy49VVlGEAGgy5WrzOVdIqiIJ48eoVanG-nFgUNYSfVHiaWPWceVrAUXF305AG0VMf-Vy3h9sLqaSBx3xK1TbpIJHCZ-cakg5onitqok_i2sNg-0ci9WNFmNnrO7dovidVoyYS0LjtW18yRzMtjxoEVSlofHP8eOJdmRkb9GArzURBc-M2Wsl2Dz2R3lUXbCnDu1XGyopMNwnkRbNVXBlS1IE9EZX_CWg7s3ursvk6fx0C6fu-UxsGGDMmGYjd_s5xg')"></div></div>
+      <div class="md:col-span-1 md:row-span-1 relative group cursor-pointer overflow-hidden"><div class="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors z-10"></div><div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAIPFwqp6vFHLzSz_XmmwcfgeE_l7-7Cfhzd2bDWX6ZcpakaHSo3T3uLoJUH1-NPi2priax8v188FY-g6uc-Gp_xEHpVZ8T60pMDQOHlRaqpXDoTv8lT2CvglGqxC5Qj8G2YPCL5r1kjkL5jOOS0gxkRy4h8NP2kOGdK6UZ6qO1SqVKkNTChfWyKb_lvAY2E-Q5F7m1EjoLtc7AwUViXX1qgb1hK62fwCHCVh_31EIh02Una_ZvD2v35mBYPUGFXvIJZEoTxEFiig')"></div></div>
+      <div class="md:col-span-2 md:row-span-1 relative group cursor-pointer overflow-hidden"><div class="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors z-10"></div><div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCmqI2PIzS_CpJ6uMKjMQfRyeTZTvmBdq6-1qR14lZ2Ss-aVm6e9YrRpAuWAGKPFq3NL9mV0uRbc9_DkJMdqUEC9xn-V0QEDUCC0sfTmrjEEsKlYFHtV0AQs6cvfZ2cI3PyamvGB5bzBBe4b-DGEq_dPTBr41bz3FJbTA1dHwoyDGHEO_iFTR-62SQPcj7kMyd8Y8P7FGpEyj5OfgcxDFgqJqsVQCeTWNHne3E9nOZiXJuOsChupODWLIo1TMeNm-iLSkcnLs3vRA')"></div><button onclick="openModal('modal-gallery')" class="absolute bottom-4 right-4 z-20 bg-white/90 backdrop-blur-md px-4 py-2 rounded-lg text-label-md flex items-center gap-2 border border-black/5 shadow-sm"><span class="material-symbols-outlined text-[20px]">grid_view</span>Show all photos</button></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+      <div class="lg:col-span-8">
+        <section class="mb-stack-lg"><h2 class="font-headline-md text-headline-md mb-stack-md">About the Service</h2><p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-6">Dental Excellence Clinic is Temuco's premier destination for advanced dental care. We specialize in blending state-of-the-art technology with a compassionate, patient-centered approach.</p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-center"><span class="material-symbols-outlined text-secondary text-[32px] mb-2">medical_services</span><div class="font-bold text-headline-md">15+</div><div class="text-body-sm text-on-surface-variant">Experts</div></div>
+            <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-center"><span class="material-symbols-outlined text-secondary text-[32px] mb-2">workspace_premium</span><div class="font-bold text-headline-md">24</div><div class="text-body-sm text-on-surface-variant">Awards</div></div>
+            <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-center"><span class="material-symbols-outlined text-secondary text-[32px] mb-2">mood</span><div class="font-bold text-headline-md">10k+</div><div class="text-body-sm text-on-surface-variant">Happy Patients</div></div>
+            <div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/30 text-center"><span class="material-symbols-outlined text-secondary text-[32px] mb-2">verified</span><div class="font-bold text-headline-md">100%</div><div class="text-body-sm text-on-surface-variant">Safety</div></div>
+          </div>
+        </section>
+        <section class="mb-stack-lg pt-stack-lg border-t border-outline-variant/20"><h2 class="font-headline-md text-headline-md mb-stack-md">Our Specialties</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+            <div class="flex gap-4 p-4 rounded-2xl hover:bg-surface-low transition-colors group"><div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-primary transition-all"><span class="material-symbols-outlined">dentistry</span></div><div><h3 class="font-bold text-body-lg mb-1">Cosmetic Dentistry</h3><p class="text-body-sm text-on-surface-variant">Veneers, teeth whitening, and full smile makeovers using 3D modeling.</p></div></div>
+            <div class="flex gap-4 p-4 rounded-2xl hover:bg-surface-low transition-colors group"><div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-primary transition-all"><span class="material-symbols-outlined">orthopedics</span></div><div><h3 class="font-bold text-body-lg mb-1">Orthodontics</h3><p class="text-body-sm text-on-surface-variant">Invisalign and advanced bracing systems for all age groups.</p></div></div>
+            <div class="flex gap-4 p-4 rounded-2xl hover:bg-surface-low transition-colors group"><div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-primary transition-all"><span class="material-symbols-outlined">emergency</span></div><div><h3 class="font-bold text-body-lg mb-1">Oral Surgery</h3><p class="text-body-sm text-on-surface-variant">Complex extractions and dental implants with zero-pain sedation.</p></div></div>
+            <div class="flex gap-4 p-4 rounded-2xl hover:bg-surface-low transition-colors group"><div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-primary transition-all"><span class="material-symbols-outlined">child_care</span></div><div><h3 class="font-bold text-body-lg mb-1">Pediatric Care</h3><p class="text-body-sm text-on-surface-variant">Specialized friendly dental environment for our youngest patients.</p></div></div>
+          </div>
+        </section>
+        <section class="mb-stack-lg"><h2 class="font-headline-md text-headline-md mb-stack-md">Location</h2>
+          <div class="rounded-2xl overflow-hidden h-72 w-full relative border border-outline-variant/30">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsI9sK7SlfAN2S7CcPlKeuGsGvUdYpf9iXKUE2xLysBxZOxA-HEN3XVE8oQ2Ul9F_ug-bsx40So9xnwpQQ5V30l9ZsvdQ4V2hU_gB4MTRuvbtw2OIUjkA6HTPs1JnAQIfYyd7Gc_dKyIfLRt1q_07L3mg-gugMVmdx3y8dVG8yCscgFMvyty8_or9R772b-S-0ID6Iv07kr_jndTVzg8g-UkOWEq5f9ooyKsu4aGj8wks7mqwU6nJIM0MRGR2H0cCoZlTcj2nVEQ')"></div>
+            <div class="absolute bottom-4 left-4 glass-effect bg-white/70 p-4 rounded-xl border border-white/20 shadow-lg"><p class="font-bold text-on-surface">Av. Alemania 0890</p><p class="text-body-sm text-on-surface-variant">Temuco, IX Region, Chile</p></div>
+          </div>
+        </section>
+      </div>
+      <aside class="lg:col-span-4">
+        <div class="sticky top-28 flex flex-col gap-gutter">
+          <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-high border border-outline-variant/20">
+            <h3 class="font-headline-md text-headline-md mb-6">Book Appointment</h3>
+            <div class="space-y-4 mb-6">
+              <div class="flex justify-between items-center pb-4 border-b border-outline-variant/10"><span class="text-on-surface-variant">Initial Consultation</span><span class="font-bold text-secondary">$25.000 CLP</span></div>
+              <div class="flex justify-between items-center pb-4 border-b border-outline-variant/10"><span class="text-on-surface-variant">Cleaning &amp; Prophylaxis</span><span class="font-bold text-secondary">$45.000 CLP</span></div>
+            </div>
+            <button onclick="openModal('modal-booking')" class="w-full py-4 bg-secondary text-on-secondary rounded-xl font-button hover:bg-secondary/90 transition-all mb-3 flex items-center justify-center gap-2">Reserve Now</button>
+            <p class="text-center text-body-sm text-on-surface-variant">You won't be charged yet</p>
+          </div>
+          <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-low border border-outline-variant/20">
+            <h3 class="font-bold text-body-lg mb-4">Contact &amp; Hours</h3>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary">phone</span><div><p class="font-medium">+56 45 234 5678</p><p class="text-body-sm text-on-surface-variant">Reception desk</p></div></div>
+              <div class="flex items-start gap-3"><span class="material-symbols-outlined text-secondary">schedule</span><div class="w-full"><div class="flex justify-between text-body-sm mb-1"><span class="text-on-surface-variant">Mon - Fri</span><span class="font-medium">09:00 - 19:00</span></div><div class="flex justify-between text-body-sm mb-1"><span class="text-on-surface-variant">Saturday</span><span class="font-medium">10:00 - 14:00</span></div><div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">Sunday</span><span class="text-error font-medium">Closed</span></div></div></div>
+            </div>
+            <div class="mt-6 flex gap-3">
+              <a href="#" onclick="openWhatsApp('569452345678','Hola Dental Excellence, quiero agendar una consulta')" class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-surface-container-high hover:bg-surface-variant transition-colors text-label-md"><span class="material-symbols-outlined text-[20px]">chat</span>WhatsApp</a>
+              <a href="#" onclick="showToast('Email: info@dentalexcellence.cl')" class="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-surface-container-high hover:bg-surface-variant transition-colors text-label-md"><span class="material-symbols-outlined text-[20px]">mail</span>Email</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="bg-surface-container-lowest border-t border-outline-variant/30">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-margin-mobile md:px-margin-desktop py-section-padding max-w-container-max mx-auto">
+      <div class="col-span-1 md:col-span-1"><div class="font-display text-headline-md font-bold text-primary mb-4">Temuco Digital</div><p class="text-on-surface-variant font-body-sm mb-6">Connect with the best services, news, and community in the heart of Araucania.</p></div>
+      <div><h4 class="font-bold text-primary mb-4 uppercase text-[12px] tracking-widest">Platform</h4><ul class="space-y-2"><li><a href="#" onclick="showToast('About Us')" class="text-on-surface-variant font-body-sm hover:text-secondary transition-colors opacity-80 hover:opacity-100">About Us</a></li><li><a href="#" onclick="showToast('Advertise')" class="text-on-surface-variant font-body-sm hover:text-secondary transition-colors opacity-80 hover:opacity-100">Advertise</a></li><li><a href="#" onclick="showToast('Politica de Privacidad')" class="text-on-surface-variant font-body-sm hover:text-secondary transition-colors opacity-80 hover:opacity-100">Privacy Policy</a></li></ul></div>
+      <div><h4 class="font-bold text-primary mb-4 uppercase text-[12px] tracking-widest">Support</h4><ul class="space-y-2"><li><a href="#" onclick="showToast('Terminos de Servicio')" class="text-on-surface-variant font-body-sm hover:text-secondary transition-colors opacity-80 hover:opacity-100">Terms of Service</a></li><li><a href="#" onclick="showToast('Contact')" class="text-on-surface-variant font-body-sm hover:text-secondary transition-colors opacity-80 hover:opacity-100">Contact</a></li><li><a href="#" onclick="showToast('Help Center')" class="text-on-surface-variant font-body-sm hover:text-secondary transition-colors opacity-80 hover:opacity-100">Help Center</a></li></ul></div>
+      <div><h4 class="font-bold text-primary mb-4 uppercase text-[12px] tracking-widest">Newsletter</h4><p class="text-on-surface-variant font-body-sm mb-4">Stay updated with the latest in Temuco.</p><div class="flex gap-2"><input class="bg-surface-variant border-none rounded-lg px-4 py-2 text-body-sm w-full focus:ring-2 focus:ring-secondary" placeholder="Email" type="email"/><button onclick="showToast('Suscripcion exitosa!')" class="bg-primary text-on-primary p-2 rounded-lg"><span class="material-symbols-outlined">send</span></button></div></div>
+    </div>
+    <div class="px-margin-mobile md:px-margin-desktop py-6 border-t border-outline-variant/10 max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4"><p class="text-on-surface-variant font-body-sm opacity-80">&copy; 2024 Temuco Digital. All rights reserved.</p></div>
+  </footer>
+</section>
+
+<!-- ==================== PAGE: AI CHAT ==================== -->
+<section id="page-chat" class="page-section pt-24">
+  <main class="flex h-screen pt-[28px] pb-4 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto gap-stack-md overflow-hidden">
+    <aside class="hidden lg:flex flex-col w-80 bg-surface-container-low rounded-3xl p-stack-md gap-stack-md border border-outline-variant/20 overflow-y-auto scrollbar-hide">
+      <div class="flex flex-col gap-unit"><h3 class="font-display text-headline-md text-primary px-2">Quick Questions</h3><p class="font-body-sm text-on-surface-variant px-2">Tap to start a new themed conversation about Temuco.</p></div>
+      <div class="flex flex-col gap-stack-sm">
+        <button onclick="sendQuickQuestion('Cuales son los mejores lugares para comer en Temuco?')" class="flex flex-col items-start p-stack-sm rounded-2xl bg-surface-container-lowest border border-outline-variant/10 hover:border-secondary/30 transition-all hover:shadow-sm text-left group"><span class="material-symbols-outlined text-secondary mb-unit group-hover:scale-110 transition-transform">restaurant</span><span class="font-button text-on-surface">Best local food?</span><span class="font-body-sm text-on-surface-variant">Find the top rated spots.</span></button>
+        <button onclick="sendQuickQuestion('Que eventos hay este fin de semana en Temuco?')" class="flex flex-col items-start p-stack-sm rounded-2xl bg-surface-container-lowest border border-outline-variant/10 hover:border-secondary/30 transition-all hover:shadow-sm text-left group"><span class="material-symbols-outlined text-secondary mb-unit group-hover:scale-110 transition-transform">event</span><span class="font-button text-on-surface">Weekend events?</span><span class="font-body-sm text-on-surface-variant">Cultural fairs and markets.</span></button>
+        <button onclick="sendQuickQuestion('Cuales son los mejores lugares para actividades al aire libre cerca de Temuco?')" class="flex flex-col items-start p-stack-sm rounded-2xl bg-surface-container-lowest border border-outline-variant/10 hover:border-secondary/30 transition-all hover:shadow-sm text-left group"><span class="material-symbols-outlined text-secondary mb-unit group-hover:scale-110 transition-transform">nature_people</span><span class="font-button text-on-surface">Outdoor activities?</span><span class="font-body-sm text-on-surface-variant">Parks and hiking trails nearby.</span></button>
+        <button onclick="sendQuickQuestion('Cuentame sobre la historia Mapuche en la region')" class="flex flex-col items-start p-stack-sm rounded-2xl bg-surface-container-lowest border border-outline-variant/10 hover:border-secondary/30 transition-all hover:shadow-sm text-left group"><span class="material-symbols-outlined text-secondary mb-unit group-hover:scale-110 transition-transform">menu_book</span><span class="font-button text-on-surface">Mapuche history</span><span class="font-body-sm text-on-surface-variant">Learn about local culture.</span></button>
+        <button onclick="sendQuickQuestion('Como esta el clima hoy en Temuco?')" class="flex flex-col items-start p-stack-sm rounded-2xl bg-surface-container-lowest border border-outline-variant/10 hover:border-secondary/30 transition-all hover:shadow-sm text-left group"><span class="material-symbols-outlined text-secondary mb-unit group-hover:scale-110 transition-transform">cloud</span><span class="font-button text-on-surface">Weather today?</span><span class="font-body-sm text-on-surface-variant">Current conditions.</span></button>
+      </div>
+      <div class="mt-auto p-stack-sm rounded-2xl bg-primary/5 border border-primary/10">
+        <div class="flex items-center gap-unit mb-unit"><span class="material-symbols-outlined text-primary text-[20px]">auto_awesome</span><span class="font-label-md text-primary">Pro Feature</span></div>
+        <p class="font-body-sm text-primary/80">Get real-time market trends and tourist insights with AI Premium.</p>
+        <button onclick="showToast('AI Premium - Proximamente!')" class="mt-3 w-full py-2 bg-primary text-on-primary rounded-xl font-button text-sm hover:opacity-90 transition-opacity">Upgrade</button>
+      </div>
+    </aside>
+    <section class="flex flex-col flex-1 bg-surface-container-lowest rounded-3xl border border-outline-variant/20 relative shadow-sm overflow-hidden">
+      <div class="flex-1 overflow-y-auto px-stack-md py-stack-lg flex flex-col gap-stack-lg scrollbar-hide" id="chat-messages">
+        <div id="chat-welcome" class="flex flex-col items-center justify-center h-full text-center opacity-60">
+          <span class="material-symbols-outlined text-6xl text-primary mb-4">smart_toy</span>
+          <h3 class="font-display text-headline-md text-primary mb-2">AI Assistant Temuco</h3>
+          <p class="font-body-md text-on-surface-variant max-w-md">Preguntame sobre lugares, servicios, eventos o lo que necesites saber sobre Temuco.</p>
+        </div>
+        <div id="chat-typing" class="chat-typing-indicator flex items-center gap-2 ml-12 mb-4">
+          <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center"><span class="material-symbols-outlined text-white text-[18px]">smart_toy</span></div>
+          <div class="bg-surface-container-high rounded-2xl px-4 py-3 flex items-center gap-1"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+        </div>
+      </div>
+      <div class="p-stack-md bg-transparent relative">
+        <div class="max-w-[900px] mx-auto relative">
+          <div class="glass-effect border border-outline-variant/30 rounded-[32px] p-stack-sm flex items-center gap-unit shadow-lg hover:shadow-xl transition-shadow focus-within:border-secondary/50" id="input-container">
+            <button onclick="document.getElementById('chat-input').focus()" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-black/5 transition-colors"><span class="material-symbols-outlined">add_circle</span></button>
+            <input id="chat-input" class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder-on-surface-variant/60 font-body-md px-unit py-2" placeholder="Pregunta algo sobre Temuco..." type="text" onkeydown="if(event.key==='Enter')sendMessage()"/>
+            <div class="flex items-center gap-unit mr-unit">
+              <button onclick="startVoiceRecognition()" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-black/5 transition-colors"><span class="material-symbols-outlined">mic</span></button>
+              <button onclick="sendMessage()" class="w-10 h-10 flex items-center justify-center rounded-full bg-secondary text-on-secondary hover:opacity-90 transition-all shadow-md active:scale-90"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center gap-stack-sm mt-stack-sm flex-wrap">
+          <span onclick="sendQuickQuestion('Hoteles cerca del centro de Temuco')" class="bg-surface-container-high/50 px-stack-sm py-[4px] rounded-full text-[11px] text-on-surface-variant cursor-pointer hover:bg-surface-container-high transition-colors">Hotels near center</span>
+          <span onclick="sendQuickQuestion('Cuentame sobre la historia Mapuche')" class="bg-surface-container-high/50 px-stack-sm py-[4px] rounded-full text-[11px] text-on-surface-variant cursor-pointer hover:bg-surface-container-high transition-colors">Mapuche history</span>
+          <span onclick="sendQuickQuestion('Como esta el clima hoy en Temuco?')" class="bg-surface-container-high/50 px-stack-sm py-[4px] rounded-full text-[11px] text-on-surface-variant cursor-pointer hover:bg-surface-container-high transition-colors">Weather today</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- Back to Top -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-6 right-6 w-12 h-12 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center opacity-0 translate-y-4 transition-all duration-300 z-50"><span class="material-symbols-outlined">arrow_upward</span></button>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+// === DATA ===
+const negocios = [
+  { id:1, nombre:"Cafe Central Temuco", estrellas:4.9, cat:"gastronomia", badge:"Novedad", desc:"Especialistas en granos de origen y reposteria artesanal. El mejor ambiente para trabajar o compartir en el centro.", ubicacion:"Prat 450, Temuco", icono:"location_on", img:"https://lh3.googleusercontent.com/aida-public/AB6AXuDFcmsM5JQ1MhhqfzW0B67FRsuwie79HYR-7axrasjrzOgHCApsrBFqnFL9Uasc8L_syNYrcLmtx-LIhBkSoY8WhUNmevdnCgtRPd0PpVkaSYjvVY_mVbcxVvz7lm2iwXHjCP_EqD_GPI9idnEVMVuiIbndNq8azMzF-RllUlsapmZu4NyvXI7n-H7sp2iu79lqgJMnxIruElKR8DjDVC7r_Yp5zkSakfRnzsWifI83TiD4P-v4p6WTExMULvmvXsUV88RzEQ1Wsg", whatsapp:"56912345678", badgeCls:"bg-white/90 text-primary" },
+  { id:2, nombre:"Tejidos del Sur", estrellas:4.8, cat:"artesania", badge:"", desc:"Artesania textil con identidad local. Ponchos, mantas y accesorios hechos 100% a mano con lana natural.", ubicacion:"Mercado Municipal, Local 12", icono:"storefront", img:"https://lh3.googleusercontent.com/aida-public/AB6AXuAHohdScm5VcUGfMiMQBzMxXpCg-LqLYRIjURxHOotBRebKfM6X4ZgSxPgwf82udu0BuyPFvumBjyfZ49n1d9L_EiM51i-bpl0VNtiiWF2u16OXPT0EmjTUuaIbpgde7VclzcyEmJB2JOV5gsSHzHWXupCp-Yk8gNy-kSBqi_2PwHArTjNMeloMUh6EC5o1QDEn7V2KoS1liq8CIgkQyXv_KopAxZ-DVFbuIWhn8auW2Gs8tLLTh3TW4mvc3p6K97wuTyjj2mNVQA", whatsapp:"56912345679", badgeCls:"" },
+  { id:3, nombre:"Taller Muebles Nativos", estrellas:5.0, cat:"decoracion", badge:"Premium", desc:"Muebles de autor fabricados con maderas nativas certificadas. Diseno contemporaneo para hogares modernos.", ubicacion:"Envios a todo Chile", icono:"local_shipping", img:"https://lh3.googleusercontent.com/aida-public/AB6AXuDVSLkgLHLwCymEJsSjiQBdX2okQbZgFJjoMYwPX3uakvoDOPor5MbKVmLmQFkxf33WE14kqX0kVJBJuV11LbCC5JA4RE8kS6VlMb9gSjmkP1Apozfliob-OhGDvVSAtKrf8295YzfbnwzLjY7Oi2kSI1MpQoDCvb7cAfsd0F-nhPSE9S_SCo8Dt97-60lFoSc2QimvEz0S1x74z3SYRVbsPHS0oHTyV39liei05dhC68eC8o-sGh5zPau0649GLzdMfbSaegppcw", whatsapp:"56912345680", badgeCls:"bg-tertiary text-on-tertiary" },
+  { id:4, nombre:"Restobar Raices", estrellas:4.7, cat:"gastronomia", badge:"", desc:"Fusion de sabores locales y tecnicas internacionales. Cocteleria de autor y la mejor vista de la ciudad.", ubicacion:"Av. Alemania 01120", icono:"restaurant_menu", img:"https://lh3.googleusercontent.com/aida-public/AB6AXuC50i1hU8ehB6KpmfqaZ4lupQ4itGN0r7Ub1tyn6Fj0LBjWxSTCAlujxms-ZIShOg1pMvDCMu3fwLu1tsJruyzP633oOz9JxmuqdHlgnDqLHy9MMw-cwpda90m4v4GDcQAcHq-eY1cTKJ5pgOu_LPpLEje8kl6mgIGtjOFJ3LbMAWaYmoyKO8G7l7HDJfMweqILkC4mrGMs1sOPGS2T-rVRmYnIZZhPMt_lYkWgDrNU0CRI6FTqFoyAc_OwaZnVqbY_iM1XSo8QDg", whatsapp:"56912345681", badgeCls:"" },
+  { id:5, nombre:"Boutique Araucania", estrellas:4.9, cat:"moda", badge:"", desc:"Seleccion exclusiva de disenadores regionales. Moda etica y sostenible con un toque sureno unico.", ubicacion:"Abierto hoy hasta 20:00", icono:"check_circle", img:"https://lh3.googleusercontent.com/aida-public/AB6AXuDOrzMZcXw_Y50RpcjilsUOX88AmoleYzUoY7OncJ94qia2DHMeHSZ3Xwec0CgJiXj6574Lq1hD6J5m2LIJUZ3gJAhd48HDpf9VIb912eP1xx8NbR0mc1n6YtxlwEGHUTqo7F3wjIboQfGMaEZIKOQH0eHwa2_qTiCiyzJd1Q_3iTFXgPrbiL4gumhqONcwhKtdEikUp5CtUNYGivYpZeHKRSJnK2JknZ6p1GvvFQ-lvXh0zynktZK91UnAFfNTI-W1QtTJTzEJWw", whatsapp:"56912345682", badgeCls:"" },
+  { id:6, nombre:"Hub Digital Temuco", estrellas:4.6, cat:"servicios", badge:"", desc:"Servicios de marketing digital, desarrollo web y consultoria tecnologica para potenciar tu negocio local.", ubicacion:"Servicios 100% Online", icono:"devices", img:"https://lh3.googleusercontent.com/aida-public/AB6AXuDy5FQqzCMja8exCr6YYVOp5dGWewVPuzo0qA39S4tDLQB_dLGNLfMKBtgsdxuXV2wKR2iaXYLvLUWd4l8T3vhY6EOr3ce5poV-_vBDGt4FjOhzZLcC7C47ObRyZpW6nGW5gYGhXRI9khahFLLfkUuyTHi203FfGMI3J1xCF3dzYPkVQ15RlgeNapo75HHo5ARAP-kNt7qG6D939SwCkv8G-lxBTOWxZokEIJWZwWoT-l6HdUU6BLTwCsiyKQhNeKPBsD5ydOajpA", whatsapp:"56912345683", badgeCls:"" }
+];
+
+const aiResponses = {
+  "comida|restaurante|comer|restaurant|food|almuerzo|cena|desayuno": "Temuco tiene una oferta gastronomica increible! Te recomiendo:<br><br><strong>Pueblo Nuevo</strong> - Famoso por su Caldillo de Congrio. Una experiencia imperdible cerca del centro.<br><strong>Cafe de la Plaza</strong> - Perfecto para un cafe artesanal y pasteleria local.<br><strong>Restobar Raices</strong> - Fusion de sabores locales con vista panoramica en Av. Alemania.<br><br>Tambien puedes visitar la <strong>Feria Pinto</strong> para productos frescos y comida tipica.",
+  "evento|event|feria|fin de semana|weekend|que hacer|actividad|cultural|finde": "Este fin de semana en Temuco hay varias actividades:<br><br><strong>Feria de Artesania</strong> en el Mercado Municipal - Sabado y Domingo todo el dia.<br><strong>Exposicion Mapuche</strong> en el Museo Regional de la Araucania.<br><strong>Cine al Aire Libre</strong> en el Parque Isla Cautin - Sabado 20:00 hrs.<br><strong>Feria Pinto</strong> - Ideal para pasear y probar gastronomia local.<br><br>Te recomendaria llegar temprano para aprovechar el dia!",
+  "aire libre|outdoor|parque|parques|naturaleza|hiking|trekking|caminata|cerro": "La Araucania es un paraiso para actividades al aire libre. Mis recomendaciones:<br><br><strong>Cerro Nielol</strong> - Un monumento natural dentro de la ciudad con senderos y miradores espectaculares. Ideal para caminatas familiares.<br><strong>Parque Isla Cautin</strong> - 20 hectareas de areas verdes, perfecto para picnic, deporte y paseos.<br><strong>Parque Nacional Conguillio</strong> - A 2 horas de Temuco, con lagos y araucarias milenarias.<br><strong>Ruta de los Parques</strong> - Varios senderos en los alrededores de la region.",
+  "mapuche|historia|cultura|indigena|originario|pueblo": "La cultura Mapuche es fundamental en la identidad de Temuco y la Araucania.<br><br><strong>Museo Regional de la Araucania</strong> - Excelente coleccion de artefactos y exposiciones sobre la historia Mapuche.<br><strong>Cerro Nielol</strong> - Sitio sagrado para el pueblo Mapuche, con significado espiritual y ceremonial.<br><strong>Mercado Municipal</strong> - Donde puedes encontrar artesanias tradicionales como textiles, plateria y tallados en madera.<br><strong>Ruka Mapuche</strong> - Varias comunidades ofrecen visitas guiadas para conocer la cosmovision y tradiciones.<br><br>La cultura Mapuche sigue muy viva en la region, con su idioma (Mapudungun) y costumbres presentes en la vida cotidiana.",
+  "clima|weather|temperatura|tiempo|lluvia|sol|frio|calor": "El clima en Temuco es templado humedo, con estaciones bien marcadas:<br><br>Actualmente (simulado): <strong>18C, parcialmente nublado</strong> con vientos suaves del sur.<br><br><strong>Pronostico para hoy:</strong> Manana fresca (8C), tarde agradable (18-20C), noche fresca (10C).<br><strong>Probabilidad de lluvia:</strong> 20%<br><br>Te recomiendo llevar una chaqueta ligera, ya que las temperaturas pueden bajar rapidamente al atardecer.",
+  "hotel|hospedaje|donde dormir|alojamiento|alojar|hoteles": "En Temuco hay opciones de alojamiento para todos los presupuestos:<br><br><strong>Hotel Dreams Araucania</strong> - Lujoso con vista panoramica y casino.<br><strong>Holiday Inn Express Temuco</strong> - Moderno, bien ubicado en el centro.<br><strong>Hotel Frontera Clasico</strong> - Buena relacion calidad-precio, cerca del terminal de buses.<br><strong>Hostal Casa Blanca</strong> - Opcion economica y acogedora en barrio residencial.<br><br>Tambien hay cabanas y lodges en las afueras para una experiencia mas rural.",
+  "transporte|como llegar|bus|micro|taxi|aeropuerto|terminal": "Para moverte por Temuco:<br><br><strong>Desde el Aeropuerto:</strong> Taxis oficiales (~$15.000 CLP al centro) o transfer compartido.<br><strong>Micros:</strong> Amplia red de buses urbanos que cubren toda la ciudad.<br><strong>Colectivos:</strong> Ruta fija, mas rapidos que las micros y economicos.<br><strong>Uber/Cabify:</strong> Disponibles en toda la ciudad.<br><strong>Terminal de Buses:</strong> Rodoviario de la Araucania, con conexiones a todo Chile y Argentina.",
+  "default": "Gracias por tu pregunta! Como asistente virtual de Temuco Digital, puedo ayudarte con informacion sobre:<br><br>- <strong>Gastronomia y restaurantes</strong> locales<br>- <strong>Eventos y actividades</strong> del fin de semana<br>- <strong>Lugares turisticos</strong> y atracciones<br>- <strong>Historia y cultura</strong> Mapuche<br>- <strong>Servicios comerciales</strong> en la ciudad<br>- <strong>Transporte</strong> y como moverse<br>- <strong>Clima</strong> y recomendaciones<br><br>Cuentame que te interesa y te ayudare con gusto!"
+};
+
+// === NAVIGATION ===
+let currentPage = 'home';
+let isSaved = false;
+
+function navigateTo(page) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) { target.classList.add('active'); currentPage = page; }
+  document.querySelectorAll('.nav-link').forEach(l => {
+    const isActive = l.dataset.page === page || (page === 'home' && l.dataset.page === 'noticia');
+    l.classList.toggle('text-secondary', isActive);
+    l.classList.toggle('font-bold', isActive);
+    l.classList.toggle('border-secondary', isActive);
+    l.classList.toggle('border-b-2', isActive);
+    l.classList.toggle('text-on-surface-variant', !isActive);
+  });
+  if (['noticia','vitrina','servicio'].includes(page)) {
+    document.getElementById('page-home').querySelector('nav').classList.remove('hidden');
+  }
+  document.getElementById('mobile-menu')?.classList.add('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (page === 'chat') setTimeout(scrollChatBottom, 300);
+  if (page === 'vitrina') renderVitrina('todos');
+}
+
+function toggleMobileMenu() {
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+
+function scrollChatBottom() {
+  const c = document.getElementById('chat-messages');
+  if (c) c.scrollTo({top:c.scrollHeight, behavior:'smooth'});
+}
+
+// === MODALS ===
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('modal-overlay') && e.target.classList.contains('active')) {
+    e.target.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.active').forEach(m => { m.classList.remove('active'); document.body.style.overflow = ''; });
+  }
+});
+
+// === TOAST ===
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// === WHATSAPP ===
+function openWhatsApp(num, msg) {
+  window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// === SHARE ===
+function sharePage(platform) {
+  const url = window.location.href;
+  const title = 'Temuco Digital';
+  if (platform === 'copy') { navigator.clipboard.writeText(url).then(() => showToast('Enlace copiado!')).catch(() => showToast('Error al copiar')); }
+  else if (platform === 'twitter') { window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(title + ' - ') + encodeURIComponent(url), '_blank'); }
+  else if (platform === 'facebook') { window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank'); }
+  else if (platform === 'linkedin') { window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url), '_blank'); }
+}
+
+// === SAVE TOGGLE ===
+function toggleSave() {
+  isSaved = !isSaved;
+  const btn = document.getElementById('btn-save');
+  if (btn) {
+    btn.querySelector('.material-symbols-outlined').style.fontVariationSettings = isSaved ? "'FILL' 1" : "'FILL' 0";
+    btn.querySelector('.material-symbols-outlined').style.color = isSaved ? '#ba1a1a' : '';
+    btn.lastChild.textContent = isSaved ? ' Saved' : ' Save';
+  }
+  showToast(isSaved ? 'Guardado en favoritos!' : 'Eliminado de favoritos');
+}
+
+// === NEWSLETTER ===
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletter-email').value;
+  if (email && email.includes('@')) {
+    showToast('Suscripcion exitosa! Bienvenido a Morning Digest.');
+    document.getElementById('newsletter-email').value = '';
+  } else {
+    showToast('Por favor ingresa un email valido.');
+  }
+}
+
+// === FORM SUBMISSIONS ===
+function submitReport(e) {
+  e.preventDefault();
+  closeModal('modal-report');
+  showToast('Reporte enviado con exito! Gracias por tu contribucion.');
+  e.target.reset();
+}
+
+function submitRegister(e) {
+  e.preventDefault();
+  closeModal('modal-register');
+  showToast('Negocio registrado! Nuestro equipo revisara tu solicitud.');
+  e.target.reset();
+}
+
+function submitBooking(e) {
+  e.preventDefault();
+  closeModal('modal-booking');
+  showToast('Reserva confirmada! Te enviaremos un recordatorio.');
+  e.target.reset();
+}
+
+// === VITRINA RENDER + FILTER ===
+function renderVitrina(filter) {
+  const grid = document.getElementById('vitrina-grid');
+  if (!grid) return;
+  const filtered = filter === 'todos' ? negocios : negocios.filter(n => n.cat === filter);
+  grid.innerHTML = filtered.map(n => `
+    <div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden premium-shadow premium-shadow-hover transition-all duration-300 flex flex-col">
+      <div class="relative aspect-[4/3] overflow-hidden">
+        <img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" src="${n.img}" alt="${n.nombre}"/>
+        ${n.badge ? '<span class="absolute top-4 left-4 '+n.badgeCls+' backdrop-blur-md px-3 py-1 rounded-full text-label-md font-bold">'+n.badge+'</span>' : ''}
+      </div>
+      <div class="p-stack-md flex flex-col flex-grow">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="font-display text-headline-md text-on-surface">${n.nombre}</h3>
+          <div class="flex items-center text-secondary"><span class="material-symbols-outlined text-[18px]">star</span><span class="text-label-md font-bold ml-1">${n.estrellas}</span></div>
+        </div>
+        <p class="text-body-sm text-on-surface-variant mb-stack-md line-clamp-2">${n.desc}</p>
+        <div class="mt-auto space-y-stack-sm">
+          <div class="flex items-center gap-2 text-body-sm text-outline"><span class="material-symbols-outlined text-[18px]">${n.icono}</span><span>${n.ubicacion}</span></div>
+          <a href="#" onclick="event.preventDefault(); openWhatsApp('${n.whatsapp}','Hola ${n.nombre}! Me interesa saber mas sobre sus servicios.')" class="flex items-center justify-center gap-2 w-full py-stack-sm bg-brand-whatsapp text-white rounded-xl font-button hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>Consultar WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.filter-btn');
+  if (btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('bg-primary','text-on-primary'); b.classList.add('bg-surface-container-low','text-on-surface-variant'); });
+    btn.classList.remove('bg-surface-container-low','text-on-surface-variant');
+    btn.classList.add('bg-primary','text-on-primary');
+    renderVitrina(btn.dataset.cat);
+  }
+});
+
+// === AI CHAT ===
+function getAIResponse(msg) {
+  const lower = msg.toLowerCase();
+  for (const [patterns, response] of Object.entries(aiResponses)) {
+    if (patterns === 'default') continue;
+    const words = patterns.split('|');
+    if (words.some(w => lower.includes(w))) return response;
+  }
+  return aiResponses['default'];
+}
+
+function addChatMessage(text, type) {
+  const container = document.getElementById('chat-messages');
+  const welcome = document.getElementById('chat-welcome');
+  if (welcome) welcome.style.display = 'none';
+  const time = new Date().toLocaleTimeString('es-CL', {hour:'2-digit',minute:'2-digit'});
+  const div = document.createElement('div');
+  div.className = 'flex flex-col ' + (type === 'user' ? 'items-end' : 'items-start') + ' animate-fade-in';
+  if (type === 'ai') {
+    div.innerHTML = `
+      <div class="flex items-center gap-unit mb-unit">
+        <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center"><span class="material-symbols-outlined text-white text-[18px]">smart_toy</span></div>
+        <span class="font-label-md text-secondary">AI Assistant</span>
+      </div>
+      <div class="bg-secondary-fixed text-on-secondary-fixed py-stack-sm px-stack-md rounded-[24px] rounded-tl-[4px] max-w-[85%] md:max-w-[75%]"><p class="font-body-md">${text}</p></div>
+      <span class="text-[10px] text-on-surface-variant mt-unit ml-[40px]">${time}</span>`;
+  } else {
+    div.innerHTML = `
+      <div class="bg-surface-container-high text-on-surface py-stack-sm px-stack-md rounded-[24px] rounded-tr-[4px] max-w-[85%] md:max-w-[70%]"><p class="font-body-md">${text}</p></div>
+      <span class="text-[10px] text-on-surface-variant mt-unit mr-unit">${time}</span>`;
+  }
+  container.appendChild(div);
+  scrollChatBottom();
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addChatMessage(msg, 'user');
+  input.value = '';
+  const typing = document.getElementById('chat-typing');
+  typing.classList.add('active');
+  setTimeout(() => {
+    typing.classList.remove('active');
+    addChatMessage(getAIResponse(msg), 'ai');
+  }, 1200 + Math.random() * 1500);
+}
+
+function sendQuickQuestion(q) {
+  document.getElementById('chat-input').value = q;
+  sendMessage();
+}
+
+function startVoiceRecognition() {
+  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'es-CL';
+    recognition.interimResults = false;
+    recognition.onresult = function(e) { document.getElementById('chat-input').value = e.results[0][0].transcript; sendMessage(); };
+    recognition.onerror = function() { showToast('Error con el microfono. Intenta de nuevo.'); };
+    recognition.start();
+    showToast('Escuchando...');
+  } else {
+    showToast('Reconocimiento de voz no soportado en este navegador.');
+  }
+}
+
+// === NAV SCROLL EFFECT ===
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('TopNavBar');
+  if (window.scrollY > 50) { nav.classList.add('shadow-high','scale-[0.98]','mt-2'); nav.classList.remove('mt-unit'); }
+  else { nav.classList.remove('shadow-high','scale-[0.98]','mt-2'); nav.classList.add('mt-unit'); }
+  const backBtn = document.getElementById('backToTop');
+  if (backBtn) {
+    if (window.scrollY > 400) { backBtn.classList.remove('opacity-0','translate-y-4'); backBtn.classList.add('opacity-100','translate-y-0'); }
+    else { backBtn.classList.add('opacity-0','translate-y-4'); backBtn.classList.remove('opacity-100','translate-y-0'); }
+  }
+});
+
+// === NAV LINK CLICKS ===
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const page = this.dataset.page;
+    navigateTo(page);
+  });
+});
+
+// === INIT ===
+document.addEventListener('DOMContentLoaded', () => {
+  renderVitrina('todos');
+  document.getElementById('page-chat')?.classList.remove('active');
+});
+</script>
+
+</body>
+</html>
