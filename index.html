@@ -94,7 +94,7 @@ tailwind.config = {
   <div class="bg-surface-container-lowest rounded-2xl p-8 max-w-lg w-full mx-4 shadow-high animate-slide-in">
     <div class="flex items-center justify-between mb-6"><h3 class="font-display text-headline-md text-primary">Buscar</h3><button onclick="closeModal('modal-search')" class="material-symbols-outlined text-on-surface-variant hover:text-primary">close</button></div>
     <div class="relative"><input id="search-input" type="text" placeholder="Buscar noticias, servicios, lugares..." class="w-full bg-surface-container-low border-none rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-secondary/20 transition-all text-body-lg"/><span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span></div>
-    <div class="mt-4 flex flex-wrap gap-2"><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('home')">Noticias</span><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('vitrina')">Vitrina</span><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('chat')">AI Chat</span><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('servicio')">Servicios</span></div>
+    <div class="mt-4 flex flex-wrap gap-2"><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('home')">Noticias</span><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('vitrina')">Vitrina</span><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('causas')">Causas</span><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('chat')">AI Chat</span><span class="px-4 py-2 bg-surface-container rounded-full text-body-sm cursor-pointer hover:bg-secondary hover:text-on-secondary transition-all" onclick="navigateTo('servicio')">Servicios</span></div>
   </div>
 </div>
 
@@ -170,6 +170,7 @@ tailwind.config = {
     <div class="hidden md:flex items-center gap-stack-lg">
       <a href="#" data-page="noticia" class="nav-link font-display text-body-md text-on-surface-variant hover:text-secondary transition-colors pb-1 border-b-2 border-transparent">News</a>
       <a href="#" data-page="vitrina" class="nav-link font-display text-body-md text-on-surface-variant hover:text-secondary transition-colors pb-1 border-b-2 border-transparent">Vitrina</a>
+      <a href="#" data-page="causas" class="nav-link font-display text-body-md text-on-surface-variant hover:text-secondary transition-colors pb-1 border-b-2 border-transparent">Causas</a>
       <a href="#" data-page="chat" class="nav-link font-display text-body-md text-on-surface-variant hover:text-secondary transition-colors pb-1 border-b-2 border-transparent">AI Chat</a>
     </div>
     <div class="flex items-center gap-4">
@@ -181,14 +182,15 @@ tailwind.config = {
   <div id="mobile-menu" class="md:hidden hidden px-gutter pb-4 flex flex-col gap-3">
     <a href="#" data-page="noticia" class="nav-link block py-2 px-4 rounded-xl hover:bg-surface-container transition-colors font-button text-on-surface-variant">News</a>
     <a href="#" data-page="vitrina" class="nav-link block py-2 px-4 rounded-xl hover:bg-surface-container transition-colors font-button text-on-surface-variant">Vitrina</a>
+    <a href="#" data-page="causas" class="nav-link block py-2 px-4 rounded-xl hover:bg-surface-container transition-colors font-button text-on-surface-variant">Causas</a>
     <a href="#" data-page="chat" class="nav-link block py-2 px-4 rounded-xl hover:bg-surface-container transition-colors font-button text-on-surface-variant">AI Chat</a>
   </div>
 </nav>
 
 <!-- ==================== PAGE: HOME ==================== -->
-<section id="page-home" class="page-section active pt-24">
+<section id="page-home" class="page-section active">
   <!-- Hero -->
-  <div class="relative w-full h-[870px] overflow-hidden">
+  <div class="relative w-full h-[600px] overflow-hidden rounded-b-[3rem]">
     <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVfGw4BiGqc0f743Ah24NeuJ5YoVAE93gu1L_xPlIqcA7gmbQum3CkQnj393cEXR4jRBQsHuxl4i6RnsJnIa83iCtk0E4dwxEn_Wg_WbShG_9jVsgM_KkWurPrupTfUAjyiZvk-wxatuHUlcCF3pm5TI6ifE0CBpnLxaE8fEya7NQRCnIqnj68ch5RXYN5gC0JzpiwHa4KvM4k14-6Ha60Y7ui0o4XmzVfsjGs5IJPgGWN8xAEd2UZncF6dJjQVdTYqHPg7bEf3Q')"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/40 to-transparent"></div>
     <div class="relative h-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col justify-center items-start">
@@ -277,7 +279,7 @@ tailwind.config = {
   <footer class="bg-surface-container-lowest border-t border-outline-variant/30">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-margin-mobile md:px-margin-desktop py-section-padding max-w-container-max mx-auto">
       <div class="md:col-span-1 space-y-stack-sm"><span class="font-display text-headline-md font-bold text-primary">Temuco Digital</span><p class="text-on-surface-variant text-body-sm pr-4">La nueva era de la informacion ciudadana para la Region de la Araucania. Precision y cercania en cada noticia.</p></div>
-      <div class="flex flex-col gap-stack-sm"><span class="text-primary font-bold text-label-md uppercase tracking-widest">Navegacion</span><a href="#" onclick="navigateTo('home')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Home</a><a href="#" onclick="navigateTo('noticia')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Noticias</a><a href="#" onclick="navigateTo('vitrina')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Vitrina</a><a href="#" onclick="navigateTo('chat')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">AI Chat</a></div>
+      <div class="flex flex-col gap-stack-sm"><span class="text-primary font-bold text-label-md uppercase tracking-widest">Navegacion</span><a href="#" onclick="navigateTo('home')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Home</a><a href="#" onclick="navigateTo('noticia')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Noticias</a><a href="#" onclick="navigateTo('vitrina')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Vitrina</a><a href="#" onclick="navigateTo('causas')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Causas</a><a href="#" onclick="navigateTo('chat')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">AI Chat</a></div>
       <div class="flex flex-col gap-stack-sm"><span class="text-primary font-bold text-label-md uppercase tracking-widest">Legal</span><a href="#" onclick="showToast('Politica de Privacidad')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Privacy Policy</a><a href="#" onclick="showToast('Terminos de Servicio')" class="text-on-surface-variant hover:text-secondary transition-colors text-body-sm">Terms of Service</a></div>
       <div class="flex flex-col gap-stack-sm"><span class="text-primary font-bold text-label-md uppercase tracking-widest">Siguenos</span><div class="flex gap-4"><a href="#" onclick="sharePage('twitter')" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-secondary-fixed transition-colors"><span class="material-symbols-outlined text-primary">share</span></a><a href="#" onclick="sharePage('copy')" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-secondary-fixed transition-colors"><span class="material-symbols-outlined text-primary">link</span></a></div></div>
     </div>
@@ -529,55 +531,304 @@ tailwind.config = {
   </footer>
 </section>
 
-<!-- ==================== PAGE: AI CHAT ==================== -->
-<section id="page-chat" class="page-section pt-24">
-  <main class="flex h-screen pt-[28px] pb-4 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto gap-stack-md overflow-hidden">
-    <aside class="hidden lg:flex flex-col w-80 bg-surface-container-low rounded-3xl p-stack-md gap-stack-md border border-outline-variant/20 overflow-y-auto scrollbar-hide">
-      <div class="flex flex-col gap-unit"><h3 class="font-display text-headline-md text-primary px-2">Quick Questions</h3><p class="font-body-sm text-on-surface-variant px-2">Tap to start a new themed conversation about Temuco.</p></div>
-      <div class="flex flex-col gap-stack-sm">
-        <button onclick="sendQuickQuestion('Cuales son los mejores lugares para comer en Temuco?')" class="flex flex-col items-start p-stack-sm rounded-2xl bg-surface-container-lowest border border-outline-variant/10 hover:border-secondary/30 transition-all hover:shadow-sm text-left group"><span class="material-symbols-outlined text-secondary mb-unit group-hover:scale-110 transition-transform">restaurant</span><span class="font-button text-on-surface">Best local food?</span><span class="font-body-sm text-on-surface-variant">Find the top rated spots.</span></button>
-        <button onclick="sendQuickQuestion('Que eventos hay este fin de semana en Temuco?')" class="flex flex-col items-start p-stack-sm rounded-2xl bg-surface-container-lowest border border-outline-variant/10 hover:border-secondary/30 transition-all hover:shadow-sm text-left group"><span class="material-symbols-outlined text-secondary mb-unit group-hover:scale-110 transition-transform">event</span><span class="font-button text-on-surface">Weekend events?</span><span class="font-body-sm text-on-surface-variant">Cultural fairs and markets.</span></button>
-        <button onclick="sendQuickQuestion('Cuales son los mejores lugares para actividades al aire libre cerca de Temuco?')" class="flex flex-col items-start p-stack-sm rounded-2xl bg-surface-container-lowest border border-outline-variant/10 hover:border-secondary/30 transition-all hover:shadow-sm text-left group"><span class="material-symbols-outlined text-secondary mb-unit group-hover:scale-110 transition-transform">nature_people</span><span class="font-button text-on-surface">Outdoor activities?</span><span class="font-body-sm text-on-surface-variant">Parks and hiking trails nearby.</span></button>
-        <button onclick="sendQuickQuestion('Cuentame sobre la historia Mapuche en la region')" class="flex flex-col items-start p-stack-sm rounded-2xl bg-surface-container-lowest border border-outline-variant/10 hover:border-secondary/30 transition-all hover:shadow-sm text-left group"><span class="material-symbols-outlined text-secondary mb-unit group-hover:scale-110 transition-transform">menu_book</span><span class="font-button text-on-surface">Mapuche history</span><span class="font-body-sm text-on-surface-variant">Learn about local culture.</span></button>
-        <button onclick="sendQuickQuestion('Como esta el clima hoy en Temuco?')" class="flex flex-col items-start p-stack-sm rounded-2xl bg-surface-container-lowest border border-outline-variant/10 hover:border-secondary/30 transition-all hover:shadow-sm text-left group"><span class="material-symbols-outlined text-secondary mb-unit group-hover:scale-110 transition-transform">cloud</span><span class="font-button text-on-surface">Weather today?</span><span class="font-body-sm text-on-surface-variant">Current conditions.</span></button>
+<!-- ==================== PAGE: CAUSAS BENEFICAS ==================== -->
+<section id="page-causas" class="page-section pt-24">
+  <main class="pt-8 pb-section-padding px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <section class="mb-stack-lg">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+        <h1 class="font-display text-display text-primary">Causas Beneficas</h1>
       </div>
-      <div class="mt-auto p-stack-sm rounded-2xl bg-primary/5 border border-primary/10">
-        <div class="flex items-center gap-unit mb-unit"><span class="material-symbols-outlined text-primary text-[20px]">auto_awesome</span><span class="font-label-md text-primary">Pro Feature</span></div>
-        <p class="font-body-sm text-primary/80">Get real-time market trends and tourist insights with AI Premium.</p>
-        <button onclick="showToast('AI Premium - Proximamente!')" class="mt-3 w-full py-2 bg-primary text-on-primary rounded-xl font-button text-sm hover:opacity-90 transition-opacity">Upgrade</button>
+      <p class="font-body-lg text-on-surface-variant max-w-2xl">Apoya las causas que transforman vidas en Temuco. Refugios, tratamientos medicos, emergencias familiares y mas. Publica tu causa o contribuye a las que ya estan activas.</p>
+    </section>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter mb-stack-lg">
+      <div class="p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 text-center shadow-low">
+        <span class="material-symbols-outlined text-secondary text-[32px] mb-2">pets</span>
+        <div class="font-bold text-headline-md text-primary">12</div>
+        <div class="text-body-sm text-on-surface-variant">Refugios Activos</div>
       </div>
-    </aside>
-    <section class="flex flex-col flex-1 bg-surface-container-lowest rounded-3xl border border-outline-variant/20 relative shadow-sm overflow-hidden">
-      <div class="flex-1 overflow-y-auto px-stack-md py-stack-lg flex flex-col gap-stack-lg scrollbar-hide" id="chat-messages">
-        <div id="chat-welcome" class="flex flex-col items-center justify-center h-full text-center opacity-60">
-          <span class="material-symbols-outlined text-6xl text-primary mb-4">smart_toy</span>
-          <h3 class="font-display text-headline-md text-primary mb-2">AI Assistant Temuco</h3>
-          <p class="font-body-md text-on-surface-variant max-w-md">Preguntame sobre lugares, servicios, eventos o lo que necesites saber sobre Temuco.</p>
+      <div class="p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 text-center shadow-low">
+        <span class="material-symbols-outlined text-secondary text-[32px] mb-2">local_hospital</span>
+        <div class="font-bold text-headline-md text-primary">8</div>
+        <div class="text-body-sm text-on-surface-variant">Tratamientos en Curso</div>
+      </div>
+      <div class="p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 text-center shadow-low">
+        <span class="material-symbols-outlined text-secondary text-[32px] mb-2">groups</span>
+        <div class="font-bold text-headline-md text-primary">3.2k</div>
+        <div class="text-body-sm text-on-surface-variant">Donantes</div>
+      </div>
+      <div class="p-6 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 text-center shadow-low">
+        <span class="material-symbols-outlined text-secondary text-[32px] mb-2">payments</span>
+        <div class="font-bold text-headline-md text-primary">$18.5M</div>
+        <div class="text-body-sm text-on-surface-variant">Recaudado (CLP)</div>
+      </div>
+    </div>
+
+    <!-- CTA Publicar -->
+    <div class="p-stack-lg rounded-[32px] bg-primary text-on-primary flex flex-col md:flex-row items-center gap-stack-lg mb-stack-lg relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10"></div>
+      <div class="relative z-10 flex-1">
+        <h2 class="font-display text-headline-lg mb-stack-sm">Tienes una causa que compartir?</h2>
+        <p class="font-body-lg text-primary-fixed-dim">Publica tu causa benefica y conecta con personas dispuestas a ayudar. Ya sea un refugio, un tratamiento medico o una emergencia comunitaria.</p>
+      </div>
+      <div class="relative z-10 flex flex-col sm:flex-row gap-stack-sm">
+        <button onclick="openModal('modal-causa')" class="bg-secondary-container text-on-secondary-container px-stack-lg py-stack-sm rounded-xl font-button shadow-lg hover:scale-105 transition-all flex items-center gap-2"><span class="material-symbols-outlined">add_circle</span>Publicar Causa</button>
+      </div>
+    </div>
+
+    <!-- Causas Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="causas-grid">
+      <!-- Causa 1: Refugio -->
+      <div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-low premium-shadow-hover transition-all duration-300 flex flex-col">
+        <div class="relative aspect-[16/9] overflow-hidden">
+          <img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaemmFgTsRCh7DZK7smJMaOLNqbk1c2eYT-Bm49NJf2TYqEwTlDLf5VtLL6PCm_xWLyxJLna-Xr_XHLfm6_2nKJebxExPNdzJe0WG1K3f6r4wU_ZYooT2T2kejHy5KXTksfuS5VTO298abmP3_Hgt-dLrnhqCWx5xOzDfL7xk5MVoXkImSC80e3pMJe5qe0--rHMhwS1XhuicIogyO5Q3PHa6qHYq9v3-4JMdsi4X2BboHZfPpSEaDG2HQCZayg14Q9rmdZOI_hw" alt="Refugio de animales"/>
+          <span class="absolute top-4 left-4 bg-[#25D366]/90 backdrop-blur-md px-3 py-1 rounded-full text-label-md font-bold text-white">Activa</span>
         </div>
-        <div id="chat-typing" class="chat-typing-indicator flex items-center gap-2 ml-12 mb-4">
-          <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center"><span class="material-symbols-outlined text-white text-[18px]">smart_toy</span></div>
-          <div class="bg-surface-container-high rounded-2xl px-4 py-3 flex items-center gap-1"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
-        </div>
-      </div>
-      <div class="p-stack-md bg-transparent relative">
-        <div class="max-w-[900px] mx-auto relative">
-          <div class="glass-effect border border-outline-variant/30 rounded-[32px] p-stack-sm flex items-center gap-unit shadow-lg hover:shadow-xl transition-shadow focus-within:border-secondary/50" id="input-container">
-            <button onclick="document.getElementById('chat-input').focus()" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-black/5 transition-colors"><span class="material-symbols-outlined">add_circle</span></button>
-            <input id="chat-input" class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder-on-surface-variant/60 font-body-md px-unit py-2" placeholder="Pregunta algo sobre Temuco..." type="text" onkeydown="if(event.key==='Enter')sendMessage()"/>
-            <div class="flex items-center gap-unit mr-unit">
-              <button onclick="startVoiceRecognition()" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-black/5 transition-colors"><span class="material-symbols-outlined">mic</span></button>
-              <button onclick="sendMessage()" class="w-10 h-10 flex items-center justify-center rounded-full bg-secondary text-on-secondary hover:opacity-90 transition-all shadow-md active:scale-90"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span></button>
-            </div>
+        <div class="p-stack-md flex flex-col flex-grow">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-display text-headline-md text-on-surface">Refugio Patitas Temuco</h3>
+            <span class="text-body-sm font-bold text-secondary">82%</span>
+          </div>
+          <p class="text-body-sm text-on-surface-variant mb-3 line-clamp-2">Necesitamos alimentos, frazadas y voluntarios para cuidar a mas de 40 perros y gatos rescatados. Cada aporte cuenta.</p>
+          <div class="w-full bg-surface-container rounded-full h-2 mb-3"><div class="bg-secondary h-2 rounded-full" style="width:82%"></div></div>
+          <div class="flex justify-between text-body-sm text-on-surface-variant mb-stack-sm"><span>$820.000 CLP</span><span>Meta: $1.000.000</span></div>
+          <div class="mt-auto flex gap-2">
+            <button onclick="showToast('Gracias por donar a Refugio Patitas!')" class="flex-1 py-stack-sm bg-secondary text-on-secondary rounded-xl font-button hover:bg-primary transition-all">Donar</button>
+            <button onclick="openWhatsApp('56912345678','Hola, quiero ayudar al Refugio Patitas')" class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#25D366] text-white hover:opacity-90 transition-opacity"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span></button>
           </div>
         </div>
-        <div class="flex justify-center gap-stack-sm mt-stack-sm flex-wrap">
-          <span onclick="sendQuickQuestion('Hoteles cerca del centro de Temuco')" class="bg-surface-container-high/50 px-stack-sm py-[4px] rounded-full text-[11px] text-on-surface-variant cursor-pointer hover:bg-surface-container-high transition-colors">Hotels near center</span>
-          <span onclick="sendQuickQuestion('Cuentame sobre la historia Mapuche')" class="bg-surface-container-high/50 px-stack-sm py-[4px] rounded-full text-[11px] text-on-surface-variant cursor-pointer hover:bg-surface-container-high transition-colors">Mapuche history</span>
-          <span onclick="sendQuickQuestion('Como esta el clima hoy en Temuco?')" class="bg-surface-container-high/50 px-stack-sm py-[4px] rounded-full text-[11px] text-on-surface-variant cursor-pointer hover:bg-surface-container-high transition-colors">Weather today</span>
+      </div>
+
+      <!-- Causa 2: Tratamiento -->
+      <div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-low premium-shadow-hover transition-all duration-300 flex flex-col">
+        <div class="relative aspect-[16/9] overflow-hidden">
+          <img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD15wFF04cPQ44bZYHW7cNKZIMiwA7XkT3jje0K6l6iSamxtBziQr15LU6_B65c2yiu58ug4AxBGnDIkuSKLyXuu5VJLXUb-PVifBjKYQU4-kqQ2xnIWh5TJT9VP1l6kVKxspm4gw_KEREhdpQfjudfPpUv1-kCVHZBIwsMOM92aKMezx-CowvqDd8nZv6vzi6m_JFZurazbI4oryo9MbFjJuJYNdqPUN-OvVw6F3KicwqAZx-CSCjuVWhsX2gTVyO1W0lWzqsCGQ" alt="Tratamiento medico"/>
+          <span class="absolute top-4 left-4 bg-[#25D366]/90 backdrop-blur-md px-3 py-1 rounded-full text-label-md font-bold text-white">Urgente</span>
+        </div>
+        <div class="p-stack-md flex flex-col flex-grow">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-display text-headline-md text-on-surface">Tratamiento para Martina</h3>
+            <span class="text-body-sm font-bold text-secondary">45%</span>
+          </div>
+          <p class="text-body-sm text-on-surface-variant mb-3 line-clamp-2">Martina (7 anos) necesita un tratamiento de quimioterapia no cubierto por el sistema publico. Su familia necesita nuestro apoyo.</p>
+          <div class="w-full bg-surface-container rounded-full h-2 mb-3"><div class="bg-secondary h-2 rounded-full" style="width:45%"></div></div>
+          <div class="flex justify-between text-body-sm text-on-surface-variant mb-stack-sm"><span>$2.250.000 CLP</span><span>Meta: $5.000.000</span></div>
+          <div class="mt-auto flex gap-2">
+            <button onclick="showToast('Gracias por tu donacion para Martina!')" class="flex-1 py-stack-sm bg-secondary text-on-secondary rounded-xl font-button hover:bg-primary transition-all">Donar</button>
+            <button onclick="openWhatsApp('56912345679','Hola, quiero ayudar con el tratamiento de Martina')" class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#25D366] text-white hover:opacity-90 transition-opacity"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span></button>
+          </div>
         </div>
       </div>
-    </section>
+
+      <!-- Causa 3: Comedor -->
+      <div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-low premium-shadow-hover transition-all duration-300 flex flex-col">
+        <div class="relative aspect-[16/9] overflow-hidden">
+          <img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKB6bvFK81QW4hkxdjQLGB28wEKkgvixZpSmMlH9XTnVwho5as4GGf-UiH9Tsu0C7i5QRteORlxUXRLraYDHGmxKAa0yNMwZLKJYIPoNeogh6cY6H_vz6s46OjyGSZpmGdzsZneKpGiRwLZeWNCRtAcd1gCYTr7TwEKKUgv_DbGPhjoD7ADZTozMKxrPCHJHXafTaCzpSQqr3qxm9ZmOoKookQ5mEnzJAXnia7i4CDcg9KDTKsM2FW6Jc_ug73jTINX3Psc83fxA" alt="Comedor solidario"/>
+          <span class="absolute top-4 left-4 bg-[#25D366]/90 backdrop-blur-md px-3 py-1 rounded-full text-label-md font-bold text-white">Activa</span>
+        </div>
+        <div class="p-stack-md flex flex-col flex-grow">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-display text-headline-md text-on-surface">Comedor Solidario Labranza</h3>
+            <span class="text-body-sm font-bold text-secondary">60%</span>
+          </div>
+          <p class="text-body-sm text-on-surface-variant mb-3 line-clamp-2">Entregamos almuerzo a 80 personas en situacion de calle cada sabado. Necesitamos insumos y voluntarios.</p>
+          <div class="w-full bg-surface-container rounded-full h-2 mb-3"><div class="bg-secondary h-2 rounded-full" style="width:60%"></div></div>
+          <div class="flex justify-between text-body-sm text-on-surface-variant mb-stack-sm"><span>$300.000 CLP</span><span>Meta: $500.000</span></div>
+          <div class="mt-auto flex gap-2">
+            <button onclick="showToast('Gracias por donar al Comedor Solidario!')" class="flex-1 py-stack-sm bg-secondary text-on-secondary rounded-xl font-button hover:bg-primary transition-all">Donar</button>
+            <button onclick="openWhatsApp('56912345680','Hola, quiero ayudar al Comedor Solidario')" class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#25D366] text-white hover:opacity-90 transition-opacity"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Causa 4 -->
+      <div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-low premium-shadow-hover transition-all duration-300 flex flex-col">
+        <div class="relative aspect-[16/9] overflow-hidden">
+          <img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDodinGvCLLlt3duUBkISJo5qUlevav95EUO4CmE8b6q85M7mvxsp6oRpj7Dff2aWZvZeVeh37mcxmMLBWEF_0sbQZ9mWGXRnQtOb8QyAmaC0hcHaxbwlNDeQEWXal8XDNkiGQdc5XXWa51RBJoG0NueBm0soy7kGf1D3yFrlM8H_gjaOeconpnslMaAr520zWq2nT9CjlCvnvEW4g1uFAPKKsRm09SJLEr9tqILudy6v_ejJlLJecnSB2xQ5NA1IeEZvK-b5J3Hg" alt="Refugio mujeres"/>
+          <span class="absolute top-4 left-4 bg-tertiary/80 backdrop-blur-md px-3 py-1 rounded-full text-label-md font-bold text-white">Nueva</span>
+        </div>
+        <div class="p-stack-md flex flex-col flex-grow">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-display text-headline-md text-on-surface">Hogar Nueva Esperanza</h3>
+            <span class="text-body-sm font-bold text-secondary">15%</span>
+          </div>
+          <p class="text-body-sm text-on-surface-variant mb-3 line-clamp-2">Refugio para mujeres victimas de violencia. Necesitamos ropa de cama, articulos de aseo y apoyo psicologico.</p>
+          <div class="w-full bg-surface-container rounded-full h-2 mb-3"><div class="bg-secondary h-2 rounded-full" style="width:15%"></div></div>
+          <div class="flex justify-between text-body-sm text-on-surface-variant mb-stack-sm"><span>$150.000 CLP</span><span>Meta: $1.000.000</span></div>
+          <div class="mt-auto flex gap-2">
+            <button onclick="showToast('Gracias por donar al Hogar Nueva Esperanza!')" class="flex-1 py-stack-sm bg-secondary text-on-secondary rounded-xl font-button hover:bg-primary transition-all">Donar</button>
+            <button onclick="openWhatsApp('56912345681','Hola, quiero ayudar al Hogar Nueva Esperanza')" class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#25D366] text-white hover:opacity-90 transition-opacity"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Causa 5 -->
+      <div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-low premium-shadow-hover transition-all duration-300 flex flex-col">
+        <div class="relative aspect-[16/9] overflow-hidden">
+          <img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-Skag_e4_UrpWgcw13sL_8362AySFu0FSX894TWT_Xi3w7k3OjazQ5XaJ1519E98yupjrjk-RPN8besGo36tEsfqQd05Oe4cTzNBZxqdY24v1NRY9Qhnx2cxDwSEpcsegFQke0Hheh2ob5og7GwQZKVNpkQbBieoBL0XcQ3HgWwl57MAyUYleQoj_UeUNtEAIlT8qr5woxo7vPMAu0Uv170KnWp1tbqjvLzwsZyUU2ppUQUJoSe8C9p9qPJ6OyHrryiFD2MbHsQ" alt="Operacion"/>
+          <span class="absolute top-4 left-4 bg-[#25D366]/90 backdrop-blur-md px-3 py-1 rounded-full text-label-md font-bold text-white">Urgente</span>
+        </div>
+        <div class="p-stack-md flex flex-col flex-grow">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-display text-headline-md text-on-surface">Operacion de Don Jose</h3>
+            <span class="text-body-sm font-bold text-secondary">35%</span>
+          </div>
+          <p class="text-body-sm text-on-surface-variant mb-3 line-clamp-2">Don Jose (72) necesita una cirugia de cadera urgente. La lista de espera es de 2 anos y no puede caminar.</p>
+          <div class="w-full bg-surface-container rounded-full h-2 mb-3"><div class="bg-secondary h-2 rounded-full" style="width:35%"></div></div>
+          <div class="flex justify-between text-body-sm text-on-surface-variant mb-stack-sm"><span>$1.400.000 CLP</span><span>Meta: $4.000.000</span></div>
+          <div class="mt-auto flex gap-2">
+            <button onclick="showToast('Gracias por donar para la operacion de Don Jose!')" class="flex-1 py-stack-sm bg-secondary text-on-secondary rounded-xl font-button hover:bg-primary transition-all">Donar</button>
+            <button onclick="openWhatsApp('56912345682','Hola, quiero ayudar con la operacion de Don Jose')" class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#25D366] text-white hover:opacity-90 transition-opacity"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Causa 6 -->
+      <div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-low premium-shadow-hover transition-all duration-300 flex flex-col">
+        <div class="relative aspect-[16/9] overflow-hidden">
+          <img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC50i1hU8ehB6KpmfqaZ4lupQ4itGN0r7Ub1tyn6Fj0LBjWxSTCAlujxms-ZIShOg1pMvDCMu3fwLu1tsJruyzP633oOz9JxmuqdHlgnDqLHy9MMw-cwpda90m4v4GDcQAcHq-eY1cTKJ5pgOu_LPpLEje8kl6mgIGtjOFJ3LbMAWaYmoyKO8G7l7HDJfMweqILkC4mrGMs1sOPGS2T-rVRmYnIZZhPMt_lYkWgDrNU0CRI6FTqFoyAc_OwaZnVqbY_iM1XSo8QDg" alt="Insumos medicos"/>
+          <span class="absolute top-4 left-4 bg-[#25D366]/90 backdrop-blur-md px-3 py-1 rounded-full text-label-md font-bold text-white">Activa</span>
+        </div>
+        <div class="p-stack-md flex flex-col flex-grow">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-display text-headline-md text-on-surface">Brigada de Salud Rural</h3>
+            <span class="text-body-sm font-bold text-secondary">70%</span>
+          </div>
+          <p class="text-body-sm text-on-surface-variant mb-3 line-clamp-2">Llevamos atencion medica a comunidades rurales. Necesitamos insumos y medicamentos para 3 operativos mensuales.</p>
+          <div class="w-full bg-surface-container rounded-full h-2 mb-3"><div class="bg-secondary h-2 rounded-full" style="width:70%"></div></div>
+          <div class="flex justify-between text-body-sm text-on-surface-variant mb-stack-sm"><span>$700.000 CLP</span><span>Meta: $1.000.000</span></div>
+          <div class="mt-auto flex gap-2">
+            <button onclick="showToast('Gracias por donar a la Brigada de Salud!')" class="flex-1 py-stack-sm bg-secondary text-on-secondary rounded-xl font-button hover:bg-primary transition-all">Donar</button>
+            <button onclick="openWhatsApp('56912345683','Hola, quiero ayudar a la Brigada de Salud Rural')" class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#25D366] text-white hover:opacity-90 transition-opacity"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant/30">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-margin-mobile md:px-margin-desktop py-section-padding max-w-container-max mx-auto">
+      <div class="space-y-stack-sm"><span class="font-display text-headline-md font-bold text-primary">Temuco Digital</span><p class="font-body-sm text-on-surface-variant max-w-xs">Conectando la capital de La Araucania con causas que transforman vidas. Solidaridad, comunidad y apoyo.</p></div>
+      <div class="space-y-stack-sm flex flex-col"><h4 class="font-button text-primary">Navegacion</h4><a href="#" onclick="navigateTo('home')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">Noticias</a><a href="#" onclick="navigateTo('vitrina')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">Vitrina</a><a href="#" onclick="navigateTo('causas')" class="font-body-sm text-primary underline">Causas</a></div>
+      <div class="space-y-stack-sm flex flex-col"><h4 class="font-button text-primary">Nosotros</h4><a href="#" onclick="showToast('About Us')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">About Us</a><a href="#" onclick="showToast('Contact')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">Contact</a></div>
+      <div class="space-y-stack-sm flex flex-col"><h4 class="font-button text-primary">Legal</h4><a href="#" onclick="showToast('Politica de Privacidad')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">Privacy Policy</a><a href="#" onclick="showToast('Terminos de Servicio')" class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors">Terms of Service</a></div>
+    </div>
+    <div class="max-w-container-max mx-auto mt-stack-lg pt-stack-md border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-stack-sm">
+      <span class="font-body-sm text-on-surface-variant opacity-80">&copy; 2024 Temuco Digital. All rights reserved.</span>
+    </div>
+  </footer>
+</section>
+
+<!-- Modal Publicar Causa -->
+<div id="modal-causa" class="modal-overlay fixed inset-0 z-[100] items-center justify-center bg-black/30 backdrop-blur-sm">
+  <div class="bg-surface-container-lowest rounded-2xl p-8 max-w-lg w-full mx-4 shadow-high animate-slide-in max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-6"><h3 class="font-display text-headline-md text-primary">Publicar Causa Benefica</h3><button onclick="closeModal('modal-causa')" class="material-symbols-outlined text-on-surface-variant hover:text-primary">close</button></div>
+    <form onsubmit="submitCausa(event)" class="space-y-4">
+      <div><label class="block text-label-md font-bold text-primary mb-1">Titulo de la Causa</label><input type="text" required placeholder="Ej: Operacion urgente para Juan" class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"/></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Categoria</label><select class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"><option>Refugio Animal</option><option>Tratamiento Medico</option><option>Comedor Solidario</option><option>Emergencia Familiar</option><option>Adulto Mayor</option><option>Medio Ambiente</option><option>Otro</option></select></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Monto Necesario (CLP)</label><input type="number" required placeholder="Ej: 500000" class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"/></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">WhatsApp de Contacto</label><input type="tel" required placeholder="+56 9 XXXX XXXX" class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20"/></div>
+      <div><label class="block text-label-md font-bold text-primary mb-1">Descripcion</label><textarea rows="4" required placeholder="Cuentanos sobre tu causa..." class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-secondary/20 resize-none"></textarea></div>
+      <button type="submit" class="w-full py-4 bg-secondary text-on-secondary rounded-xl font-button hover:bg-primary transition-all">Publicar Causa</button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== PAGE: AI CHAT (ChatGPT Style) ==================== -->
+<section id="page-chat" class="page-section">
+  <div class="flex flex-col h-screen bg-background">
+    <!-- Chat Header -->
+    <header class="flex-shrink-0 px-4 py-3 border-b border-outline-variant/20 bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-white text-[20px]">smart_toy</span>
+        </div>
+        <div>
+          <h2 class="font-display text-body-md font-bold text-on-surface leading-none">Temuco AI</h2>
+          <p class="text-body-sm text-on-surface-variant flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary-fixed inline-block"></span>En linea</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="clearChat()" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container transition-colors" title="Nueva conversacion"><span class="material-symbols-outlined">add</span></button>
+      </div>
+    </header>
+
+    <!-- Messages Area -->
+    <div class="flex-1 overflow-y-auto scrollbar-hide" id="chat-scroll">
+      <div class="max-w-[800px] mx-auto px-4 py-8 md:py-12" id="chat-messages">
+
+        <!-- Welcome State -->
+        <div id="chat-welcome" class="flex flex-col items-center justify-center text-center pt-12 md:pt-20 pb-8">
+          <div class="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 shadow-sm">
+            <span class="material-symbols-outlined text-5xl text-primary">smart_toy</span>
+          </div>
+          <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-primary mb-3">Hola, soy Temuco AI</h1>
+          <p class="font-body-lg text-on-surface-variant max-w-lg mb-10">Tu asistente inteligente para todo lo relacionado con Temuco. Encuentra negocios, lugares, eventos y mucho mas.</p>
+
+          <!-- Suggestion Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl">
+            <button onclick="sendQuickQuestion('Cuales son los mejores restaurantes en Temuco?')" class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 hover:border-secondary/40 hover:shadow-md transition-all text-left group">
+              <span class="material-symbols-outlined text-secondary text-2xl mt-0.5 group-hover:scale-110 transition-transform">restaurant</span>
+              <div><p class="font-button text-on-surface mb-0.5">Gastronomia local</p><p class="text-body-sm text-on-surface-variant">Los mejores restaurantes y cafes</p></div>
+            </button>
+            <button onclick="sendQuickQuestion('Que eventos culturales hay este fin de semana en Temuco?')" class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 hover:border-secondary/40 hover:shadow-md transition-all text-left group">
+              <span class="material-symbols-outlined text-secondary text-2xl mt-0.5 group-hover:scale-110 transition-transform">event</span>
+              <div><p class="font-button text-on-surface mb-0.5">Eventos y cultura</p><p class="text-body-sm text-on-surface-variant">Ferias, exposiciones y panoramas</p></div>
+            </button>
+            <button onclick="sendQuickQuestion('Que lugares turisticos naturales hay cerca de Temuco?')" class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 hover:border-secondary/40 hover:shadow-md transition-all text-left group">
+              <span class="material-symbols-outlined text-secondary text-2xl mt-0.5 group-hover:scale-110 transition-transform">nature_people</span>
+              <div><p class="font-button text-on-surface mb-0.5">Naturaleza y aire libre</p><p class="text-body-sm text-on-surface-variant">Parques, cerros y trekking</p></div>
+            </button>
+            <button onclick="sendQuickQuestion('Cuentame sobre la historia y cultura Mapuche en la region')" class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 hover:border-secondary/40 hover:shadow-md transition-all text-left group">
+              <span class="material-symbols-outlined text-secondary text-2xl mt-0.5 group-hover:scale-110 transition-transform">menu_book</span>
+              <div><p class="font-button text-on-surface mb-0.5">Cultura Mapuche</p><p class="text-body-sm text-on-surface-variant">Historia, tradiciones y artesania</p></div>
+            </button>
+            <button onclick="sendQuickQuestion('Donde puedo encontrar servicios para mi negocio en Temuco?')" class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 hover:border-secondary/40 hover:shadow-md transition-all text-left group">
+              <span class="material-symbols-outlined text-secondary text-2xl mt-0.5 group-hover:scale-110 transition-transform">storefront</span>
+              <div><p class="font-button text-on-surface mb-0.5">Vitrina comercial</p><p class="text-body-sm text-on-surface-variant">Negocios y servicios locales</p></div>
+            </button>
+            <button onclick="sendQuickQuestion('Necesito informacion sobre hoteles y alojamiento en Temuco')" class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 hover:border-secondary/40 hover:shadow-md transition-all text-left group">
+              <span class="material-symbols-outlined text-secondary text-2xl mt-0.5 group-hover:scale-110 transition-transform">hotel</span>
+              <div><p class="font-button text-on-surface mb-0.5">Alojamiento</p><p class="text-body-sm text-on-surface-variant">Hoteles y hospedajes recomendados</p></div>
+            </button>
+            <button onclick="sendQuickQuestion('Como esta el clima hoy en Temuco?')" class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 hover:border-secondary/40 hover:shadow-md transition-all text-left group">
+              <span class="material-symbols-outlined text-secondary text-2xl mt-0.5 group-hover:scale-110 transition-transform">cloud</span>
+              <div><p class="font-button text-on-surface mb-0.5">Clima y tiempo</p><p class="text-body-sm text-on-surface-variant">Pronostico actual para la region</p></div>
+            </button>
+            <button onclick="sendQuickQuestion('Cuales son los mejores lugares para hacer compras en Temuco?')" class="flex items-start gap-3 p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant/20 hover:border-secondary/40 hover:shadow-md transition-all text-left group">
+              <span class="material-symbols-outlined text-secondary text-2xl mt-0.5 group-hover:scale-110 transition-transform">shopping_bag</span>
+              <div><p class="font-button text-on-surface mb-0.5">Compras</p><p class="text-body-sm text-on-surface-variant">Moda, artesania y mas</p></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div id="chat-typing" class="chat-typing-indicator flex items-start gap-3 mb-6 max-w-[85%]">
+          <div class="w-8 h-8 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0 mt-1 shadow-sm"><span class="material-symbols-outlined text-white text-[18px]">smart_toy</span></div>
+          <div class="bg-surface-container-lowest border border-outline-variant/20 rounded-2xl rounded-tl-md px-5 py-4 flex items-center gap-1 shadow-sm"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="flex-shrink-0 border-t border-outline-variant/10 bg-surface-container-lowest/60 backdrop-blur-md px-4 py-4">
+      <div class="max-w-[800px] mx-auto">
+        <div class="relative flex items-center bg-surface-container-lowest border border-outline-variant/30 rounded-2xl shadow-lg hover:shadow-xl focus-within:border-secondary/50 focus-within:shadow-md transition-all" id="input-container">
+          <button onclick="startVoiceRecognition()" class="flex-shrink-0 w-11 h-11 flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-secondary transition-all ml-1">
+            <span class="material-symbols-outlined text-[22px]">mic</span>
+          </button>
+          <input id="chat-input" class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder-on-surface-variant/50 font-body-md px-2 py-3.5 min-h-[50px]" placeholder="Preguntame lo que necesites sobre Temuco..." type="text" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendMessage()}"/>
+          <button onclick="sendMessage()" class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-xl bg-secondary text-on-secondary hover:bg-primary transition-all shadow-sm active:scale-90 mr-2 disabled:opacity-50">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">send</span>
+          </button>
+        </div>
+        <p class="text-center text-on-surface-variant text-[11px] mt-2 opacity-60">Temuco AI puede cometer errores. Verifica la informacion importante.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- Back to Top -->
@@ -636,7 +887,7 @@ function toggleMobileMenu() {
 }
 
 function scrollChatBottom() {
-  const c = document.getElementById('chat-messages');
+  const c = document.getElementById('chat-scroll');
   if (c) c.scrollTo({top:c.scrollHeight, behavior:'smooth'});
 }
 
@@ -731,6 +982,13 @@ function submitBooking(e) {
   e.target.reset();
 }
 
+function submitCausa(e) {
+  e.preventDefault();
+  closeModal('modal-causa');
+  showToast('Causa publicada con exito! Nuestro equipo la revisara pronto.');
+  e.target.reset();
+}
+
 // === VITRINA RENDER + FILTER ===
 function renderVitrina(filter) {
   const grid = document.getElementById('vitrina-grid');
@@ -785,23 +1043,41 @@ function addChatMessage(text, type) {
   const welcome = document.getElementById('chat-welcome');
   if (welcome) welcome.style.display = 'none';
   const time = new Date().toLocaleTimeString('es-CL', {hour:'2-digit',minute:'2-digit'});
-  const div = document.createElement('div');
-  div.className = 'flex flex-col ' + (type === 'user' ? 'items-end' : 'items-start') + ' animate-fade-in';
+  const row = document.createElement('div');
+  row.className = 'flex mb-6 ' + (type === 'user' ? 'justify-end' : 'justify-start') + ' animate-fade-in';
   if (type === 'ai') {
-    div.innerHTML = `
-      <div class="flex items-center gap-unit mb-unit">
-        <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center"><span class="material-symbols-outlined text-white text-[18px]">smart_toy</span></div>
-        <span class="font-label-md text-secondary">AI Assistant</span>
-      </div>
-      <div class="bg-secondary-fixed text-on-secondary-fixed py-stack-sm px-stack-md rounded-[24px] rounded-tl-[4px] max-w-[85%] md:max-w-[75%]"><p class="font-body-md">${text}</p></div>
-      <span class="text-[10px] text-on-surface-variant mt-unit ml-[40px]">${time}</span>`;
+    row.innerHTML = `
+      <div class="flex items-start gap-3 max-w-[85%] md:max-w-[75%]">
+        <div class="w-8 h-8 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0 mt-1 shadow-sm"><span class="material-symbols-outlined text-white text-[18px]">smart_toy</span></div>
+        <div>
+          <div class="bg-surface-container-lowest border border-outline-variant/20 rounded-2xl rounded-tl-md px-5 py-4 shadow-sm">
+            <p class="font-body-md text-on-surface leading-relaxed">${text}</p>
+          </div>
+          <span class="text-[11px] text-on-surface-variant mt-1.5 ml-1 block">${time}</span>
+        </div>
+      </div>`;
   } else {
-    div.innerHTML = `
-      <div class="bg-surface-container-high text-on-surface py-stack-sm px-stack-md rounded-[24px] rounded-tr-[4px] max-w-[85%] md:max-w-[70%]"><p class="font-body-md">${text}</p></div>
-      <span class="text-[10px] text-on-surface-variant mt-unit mr-unit">${time}</span>`;
+    row.innerHTML = `
+      <div class="max-w-[85%] md:max-w-[70%]">
+        <div class="bg-secondary text-on-secondary rounded-2xl rounded-tr-md px-5 py-4 shadow-sm">
+          <p class="font-body-md leading-relaxed">${text}</p>
+        </div>
+        <span class="text-[11px] text-on-surface-variant mt-1.5 mr-1 block text-right">${time}</span>
+      </div>`;
   }
-  container.appendChild(div);
+  container.appendChild(row);
   scrollChatBottom();
+}
+
+function clearChat() {
+  const container = document.getElementById('chat-messages');
+  const welcome = document.getElementById('chat-welcome');
+  const existing = container.querySelectorAll('.animate-fade-in');
+  existing.forEach(el => el.remove());
+  if (welcome) welcome.style.display = '';
+  document.getElementById('chat-input').value = '';
+  document.getElementById('chat-input').focus();
+  showToast('Nueva conversacion iniciada');
 }
 
 function sendMessage() {

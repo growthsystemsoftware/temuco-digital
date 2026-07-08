@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vitrina Comercial | Temuco Digital</title>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary-fixed": "#d2e4ff",
+                    "secondary": "#0061a5",
+                    "on-background": "#191c1e",
+                    "on-secondary-fixed": "#001d37",
+                    "on-primary-container": "#86a0cd",
+                    "inverse-surface": "#2d3133",
+                    "surface-tint": "#455f88",
+                    "secondary-fixed-dim": "#9fcaff",
+                    "on-surface-variant": "#43474e",
+                    "background": "#f7f9fb",
+                    "on-primary-fixed": "#001b3c",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#00270c",
+                    "surface-container": "#eceef0",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-variant": "#e0e3e5",
+                    "surface-dim": "#d8dadc",
+                    "on-tertiary-fixed": "#002109",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#005322",
+                    "secondary-container": "#66affe",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "tertiary-container": "#003f18",
+                    "on-secondary-container": "#004172",
+                    "surface-container-low": "#f2f4f6",
+                    "on-tertiary-container": "#00b754",
+                    "primary-fixed": "#d6e3ff",
+                    "primary": "#002045",
+                    "on-surface": "#191c1e",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "tertiary-fixed": "#66ff8e",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#74777f",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-secondary-fixed-variant": "#00497e",
+                    "outline-variant": "#c4c6cf",
+                    "primary-fixed-dim": "#adc7f7",
+                    "inverse-primary": "#adc7f7",
+                    "primary-container": "#1a365d",
+                    "tertiary-fixed-dim": "#3de273",
+                    "surface": "#f7f9fb",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "brand-whatsapp": "#25D366"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-mobile": "16px",
+                    "container-max": "1280px",
+                    "stack-md": "24px",
+                    "stack-sm": "12px",
+                    "stack-lg": "48px",
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "section-padding": "80px"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "button": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "button": ["16px", {"lineHeight": "1", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            background: rgba(247, 249, 251, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .premium-shadow {
+            box-shadow: 0 4px 20px rgba(0,0,0, 0.04);
+        }
+        .premium-shadow-hover:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0, 0.08);
+            transform: translateY(-4px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- Top Navigation Bar (Shared Component Anchor) -->
+<header class="fixed top-unit left-unit right-unit z-50">
+<nav class="bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md border border-on-primary/40 dark:border-outline-variant/20 rounded-xl mt-unit mx-margin-mobile md:mx-margin-desktop shadow-md flex justify-between items-center w-full px-gutter py-unit max-w-container-max mx-auto">
+<div class="flex items-center gap-stack-sm">
+<span class="font-display text-headline-md font-black text-primary dark:text-primary-fixed">Temuco Digital</span>
+</div>
+<div class="hidden md:flex items-center gap-gutter font-display text-body-md">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">News</a>
+<a class="text-secondary font-bold border-b-2 border-secondary pb-1" href="#">Vitrina</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">AI Chat</a>
+</div>
+<div class="flex items-center gap-stack-sm">
+<button class="material-symbols-outlined p-unit text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors">search</button>
+<button class="bg-primary-container text-on-primary-container px-stack-md py-unit rounded-xl font-button transition-transform scale-95 active:scale-90">Connect</button>
+</div>
+</nav>
+</header>
+<main class="flex-grow pt-32 pb-section-padding px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Hero Section -->
+<section class="mb-stack-lg">
+<h1 class="font-display text-display mb-stack-sm text-primary">Vitrina Comercial</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl">Descubre lo mejor del comercio local en Temuco. Desde artesanía tradicional hasta servicios tecnológicos modernos, todo en un solo lugar.</p>
+</section>
+<!-- Category Filter -->
+<section class="mb-stack-lg overflow-x-auto custom-scrollbar pb-unit">
+<div class="flex gap-stack-sm min-w-max">
+<button class="flex items-center gap-2 px-stack-md py-stack-sm bg-primary text-on-primary rounded-full font-button transition-all">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Todos</span>
+</button>
+<button class="flex items-center gap-2 px-stack-md py-stack-sm bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant rounded-full font-button transition-all">
+<span class="material-symbols-outlined text-[20px]">restaurant</span>
+<span>Gastronomía</span>
+</button>
+<button class="flex items-center gap-2 px-stack-md py-stack-sm bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant rounded-full font-button transition-all">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span>Moda &amp; Textil</span>
+</button>
+<button class="flex items-center gap-2 px-stack-md py-stack-sm bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant rounded-full font-button transition-all">
+<span class="material-symbols-outlined text-[20px]">build</span>
+<span>Servicios</span>
+</button>
+<button class="flex items-center gap-2 px-stack-md py-stack-sm bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant rounded-full font-button transition-all">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Decoración</span>
+</button>
+<button class="flex items-center gap-2 px-stack-md py-stack-sm bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant rounded-full font-button transition-all">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+<span>Artesanía</span>
+</button>
+</div>
+</section>
+<!-- Marketplace Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden premium-shadow premium-shadow-hover transition-all duration-300 flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="A professional, high-quality photograph of a modern local coffee shop interior in Temuco. The lighting is warm and inviting, highlighting minimalist wooden furniture and premium espresso equipment. The atmosphere is sophisticated and contemporary, with soft natural light coming from large windows. The overall aesthetic is clean and high-end, fitting a premium digital directory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFcmsM5JQ1MhhqfzW0B67FRsuwie79HYR-7axrasjrzOgHCApsrBFqnFL9Uasc8L_syNYrcLmtx-LIhBkSoY8WhUNmevdnCgtRPd0PpVkaSYjvVY_mVbcxVvz7lm2iwXHjCP_EqD_GPI9idnEVMVuiIbndNq8azMzF-RllUlsapmZu4NyvXI7n-H7sp2iu79lqgJMnxIruElKR8DjDVC7r_Yp5zkSakfRnzsWifI83TiD4P-v4p6WTExMULvmvXsUV88RzEQ1Wsg"/>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-label-md font-bold text-primary">Novedad</span>
+</div>
+<div class="p-stack-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display text-headline-md text-on-surface">Café Central Temuco</h3>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="text-label-md font-bold ml-1">4.9</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-stack-md line-clamp-2">Especialistas en granos de origen y repostería artesanal. El mejor ambiente para trabajar o compartir en el centro.</p>
+<div class="mt-auto space-y-stack-sm">
+<div class="flex items-center gap-2 text-body-sm text-outline">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>Prat 450, Temuco</span>
+</div>
+<a class="flex items-center justify-center gap-2 w-full py-stack-sm bg-brand-whatsapp text-white rounded-xl font-button hover:opacity-90 transition-opacity" href="https://wa.me/123456789">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+                            Consultar WhatsApp
+                        </a>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden premium-shadow premium-shadow-hover transition-all duration-300 flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Close-up artistic shot of hand-woven textiles featuring Mapuche geometric patterns. The fabrics are made of high-quality natural wool in deep blues, earthy browns, and cream colors. The lighting is soft and side-lit to emphasize the intricate texture of the weave. The background is a minimalist, modern studio setting that elevates the traditional craft into a premium luxury context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHohdScm5VcUGfMiMQBzMxXpCg-LqLYRIjURxHOotBRebKfM6X4ZgSxPgwf82udu0BuyPFvumBjyfZ49n1d9L_EiM51i-bpl0VNtiiWF2u16OXPT0EmjTUuaIbpgde7VclzcyEmJB2JOV5gsSHzHWXupCp-Yk8gNy-kSBqi_2PwHArTjNMeloMUh6EC5o1QDEn7V2KoS1liq8CIgkQyXv_KopAxZ-DVFbuIWhn8auW2Gs8tLLTh3TW4mvc3p6K97wuTyjj2mNVQA"/>
+</div>
+<div class="p-stack-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display text-headline-md text-on-surface">Tejidos del Sur</h3>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="text-label-md font-bold ml-1">4.8</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-stack-md line-clamp-2">Artesanía textil con identidad local. Ponchos, mantas y accesorios hechos 100% a mano con lana natural.</p>
+<div class="mt-auto space-y-stack-sm">
+<div class="flex items-center gap-2 text-body-sm text-outline">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+<span>Mercado Municipal, Local 12</span>
+</div>
+<a class="flex items-center justify-center gap-2 w-full py-stack-sm bg-brand-whatsapp text-white rounded-xl font-button hover:opacity-90 transition-opacity" href="https://wa.me/123456789">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+                            Consultar WhatsApp
+                        </a>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden premium-shadow premium-shadow-hover transition-all duration-300 flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="A clean, minimalist workshop of a high-end furniture designer in Temuco. Handcrafted wooden chairs and tables are arranged in a bright, airy gallery-like space. The materials are native Chilean woods with a polished, matte finish. The mood is serene and artistic, emphasizing precision, quality, and modern design principles. High-key lighting creates a soft, luxurious atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVSLkgLHLwCymEJsSjiQBdX2okQbZgFJjoMYwPX3uakvoDOPor5MbKVmLmQFkxf33WE14kqX0kVJBJuV11LbCC5JA4RE8kS6VlMb9gSjmkP1Apozfliob-OhGDvVSAtKrf8295YzfbnwzLjY7Oi2kSI1MpQoDCvb7cAfsd0F-nhPSE9S_SCo8Dt97-60lFoSc2QimvEz0S1x74z3SYRVbsPHS0oHTyV39liei05dhC68eC8o-sGh5zPau0649GLzdMfbSaegppcw"/>
+<span class="absolute top-4 left-4 bg-tertiary text-on-tertiary px-3 py-1 rounded-full text-label-md font-bold">Premium</span>
+</div>
+<div class="p-stack-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display text-headline-md text-on-surface">Taller Muebles Nativos</h3>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="text-label-md font-bold ml-1">5.0</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-stack-md line-clamp-2">Muebles de autor fabricados con maderas nativas certificadas. Diseño contemporáneo para hogares modernos.</p>
+<div class="mt-auto space-y-stack-sm">
+<div class="flex items-center gap-2 text-body-sm text-outline">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+<span>Envíos a todo Chile</span>
+</div>
+<a class="flex items-center justify-center gap-2 w-full py-stack-sm bg-brand-whatsapp text-white rounded-xl font-button hover:opacity-90 transition-opacity" href="https://wa.me/123456789">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+                            Consultar WhatsApp
+                        </a>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden premium-shadow premium-shadow-hover transition-all duration-300 flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="A modern gourmet restaurant kitchen in Temuco featuring high-end industrial design. Chefs are plating elegant dishes with local ingredients like murtilla and forest mushrooms. The aesthetic is dark and moody with focused spotlighting on the food. The scene conveys culinary excellence, professionalism, and a high-end dining experience within the local Chilean context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC50i1hU8ehB6KpmfqaZ4lupQ4itGN0r7Ub1tyn6Fj0LBjWxSTCAlujxms-ZIShOg1pMvDCMu3fwLu1tsJruyzP633oOz9JxmuqdHlgnDqLHy9MMw-cwpda90m4v4GDcQAcHq-eY1cTKJ5pgOu_LPpLEje8kl6mgIGtjOFJ3LbMAWaYmoyKO8G7l7HDJfMweqILkC4mrGMs1sOPGS2T-rVRmYnIZZhPMt_lYkWgDrNU0CRI6FTqFoyAc_OwaZnVqbY_iM1XSo8QDg"/>
+</div>
+<div class="p-stack-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display text-headline-md text-on-surface">Restobar Raíces</h3>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="text-label-md font-bold ml-1">4.7</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-stack-md line-clamp-2">Fusión de sabores locales y técnicas internacionales. Coctelería de autor y la mejor vista de la ciudad.</p>
+<div class="mt-auto space-y-stack-sm">
+<div class="flex items-center gap-2 text-body-sm text-outline">
+<span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+<span>Av. Alemania 01120</span>
+</div>
+<a class="flex items-center justify-center gap-2 w-full py-stack-sm bg-brand-whatsapp text-white rounded-xl font-button hover:opacity-90 transition-opacity" href="https://wa.me/123456789">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+                            Consultar WhatsApp
+                        </a>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden premium-shadow premium-shadow-hover transition-all duration-300 flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="Interior of a chic, modern boutique clothing store in Temuco. Minimalist racks hold contemporary apparel designed by local artists. The space features white walls, light wood flooring, and elegant track lighting. Large mirrors create a sense of depth. The vibe is fashion-forward, professional, and sophisticated, reflecting a high-end marketplace aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOrzMZcXw_Y50RpcjilsUOX88AmoleYzUoY7OncJ94qia2DHMeHSZ3Xwec0CgJiXj6574Lq1hD6J5m2LIJUZ3gJAhd48HDpf9VIb912eP1xx8NbR0mc1n6YtxlwEGHUTqo7F3wjIboQfGMaEZIKOQH0eHwa2_qTiCiyzJd1Q_3iTFXgPrbiL4gumhqONcwhKtdEikUp5CtUNYGivYpZeHKRSJnK2JknZ6p1GvvFQ-lvXh0zynktZK91UnAFfNTI-W1QtTJTzEJWw"/>
+</div>
+<div class="p-stack-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display text-headline-md text-on-surface">Boutique Araucanía</h3>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="text-label-md font-bold ml-1">4.9</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-stack-md line-clamp-2">Selección exclusiva de diseñadores regionales. Moda ética y sostenible con un toque sureño único.</p>
+<div class="mt-auto space-y-stack-sm">
+<div class="flex items-center gap-2 text-body-sm text-outline">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Abierto hoy hasta 20:00</span>
+</div>
+<a class="flex items-center justify-center gap-2 w-full py-stack-sm bg-brand-whatsapp text-white rounded-xl font-button hover:opacity-90 transition-opacity" href="https://wa.me/123456789">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+                            Consultar WhatsApp
+                        </a>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group bg-surface-container-lowest rounded-[24px] overflow-hidden premium-shadow premium-shadow-hover transition-all duration-300 flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="A state-of-the-art co-working and tech hub in Temuco. Young professionals work on laptops in a vibrant, ergonomically designed space with glass walls and indoor greenery. The lighting is bright and stimulating, suggesting productivity and innovation. The style is ultra-modern and tech-centric, positioning Temuco as a forward-thinking digital city." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy5FQqzCMja8exCr6YYVOp5dGWewVPuzo0qA39S4tDLQB_dLGNLfMKBtgsdxuXV2wKR2iaXYLvLUWd4l8T3vhY6EOr3ce5poV-_vBDGt4FjOhzZLcC7C47ObRyZpW6nGW5gYGhXRI9khahFLLfkUuyTHi203FfGMI3J1xCF3dzYPkVQ15RlgeNapo75HHo5ARAP-kNt7qG6D939SwCkv8G-lxBTOWxZokEIJWZwWoT-l6HdUU6BLTwCsiyKQhNeKPBsD5ydOajpA"/>
+</div>
+<div class="p-stack-md flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display text-headline-md text-on-surface">Hub Digital Temuco</h3>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="text-label-md font-bold ml-1">4.6</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-stack-md line-clamp-2">Servicios de marketing digital, desarrollo web y consultoría tecnológica para potenciar tu negocio local.</p>
+<div class="mt-auto space-y-stack-sm">
+<div class="flex items-center gap-2 text-body-sm text-outline">
+<span class="material-symbols-outlined text-[18px]">devices</span>
+<span>Servicios 100% Online</span>
+</div>
+<a class="flex items-center justify-center gap-2 w-full py-stack-sm bg-brand-whatsapp text-white rounded-xl font-button hover:opacity-90 transition-opacity" href="https://wa.me/123456789">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+                            Consultar WhatsApp
+                        </a>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="mt-section-padding p-stack-lg rounded-[32px] bg-primary text-on-primary flex flex-col md:flex-row items-center gap-stack-lg overflow-hidden relative">
+<div class="absolute inset-0 opacity-10">
+
+</div>
+<div class="relative z-10 flex-1">
+<h2 class="font-display text-headline-lg mb-stack-sm">¿Tienes un negocio en Temuco?</h2>
+<p class="font-body-lg text-primary-fixed-dim">Únete a nuestra vitrina y llega a miles de clientes potenciales. Digitalizamos el comercio de nuestra región.</p>
+</div>
+<div class="relative z-10 flex flex-col sm:flex-row gap-stack-sm">
+<button class="bg-secondary-container text-on-secondary-container px-stack-lg py-stack-sm rounded-xl font-button shadow-lg hover:scale-105 transition-all">Registrar Negocio</button>
+<button class="bg-white/10 backdrop-blur-md text-on-primary border border-white/20 px-stack-lg py-stack-sm rounded-xl font-button hover:bg-white/20 transition-all">Saber más</button>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component Anchor) -->
+<footer class="bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant/30 py-section-padding px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-stack-lg">
+<div class="space-y-stack-sm">
+<span class="font-display text-headline-md font-bold text-primary dark:text-primary-fixed">Temuco Digital</span>
+<p class="font-body-sm text-on-surface-variant max-w-xs">Conectando la capital de La Araucanía con el futuro digital. Noticias, comercio y comunidad.</p>
+</div>
+<div class="space-y-stack-sm flex flex-col">
+<h4 class="font-button text-primary">Navegación</h4>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Noticias</a>
+<a class="font-body-sm text-primary underline" href="#">Vitrina</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Eventos</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Guía Local</a>
+</div>
+<div class="space-y-stack-sm flex flex-col">
+<h4 class="font-button text-primary">Nosotros</h4>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">About Us</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Advertise</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact</a>
+</div>
+<div class="space-y-stack-sm flex flex-col">
+<h4 class="font-button text-primary">Legal</h4>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+<div class="max-w-container-max mx-auto mt-stack-lg pt-stack-md border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-stack-sm">
+<span class="font-body-sm text-on-surface-variant opacity-80">© 2024 Temuco Digital. All rights reserved.</span>
+<div class="flex gap-stack-md">
+<a class="material-symbols-outlined text-outline hover:text-secondary transition-colors" href="#">facebook</a>
+<a class="material-symbols-outlined text-outline hover:text-secondary transition-colors" href="#">share</a>
+<a class="material-symbols-outlined text-outline hover:text-secondary transition-colors" href="#">mail</a>
+</div>
+</div>
+</footer>
+<!-- FAB for AI Chat -->
+<button class="fixed bottom-margin-desktop right-margin-desktop bg-primary text-on-primary w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</button>
+<script>
+        // Simple Interaction logic for category filtering
+        document.querySelectorAll('button.rounded-full').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.classList.contains('bg-primary')) return;
+                
+                // Reset others
+                document.querySelectorAll('button.rounded-full').forEach(other => {
+                    other.classList.remove('bg-primary', 'text-on-primary');
+                    other.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+                });
+                
+                // Set active
+                this.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+                this.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+    </script>
+</body></html>
